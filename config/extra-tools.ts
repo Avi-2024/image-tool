@@ -1,5 +1,12 @@
 export interface ExtraToolPage {
-  slug: 'compress-image' | 'resize-image' | 'svg-to-png' | 'remove-exif';
+  slug:
+    | 'compress-image'
+    | 'resize-image'
+    | 'svg-to-png'
+    | 'remove-exif'
+    | 'passport-photo-resizer'
+    | 'signature-resizer'
+    | 'crop-image';
   label: string;
   shortDesc: string;
   eyebrow: string;
@@ -140,6 +147,99 @@ export const extraTools: ExtraToolPage[] = [
       }
     ],
     relatedToolNote: 'Built for privacy-conscious sharing on marketplaces, blogs, journalism, and public forums.'
+  },
+  {
+    slug: 'passport-photo-resizer',
+    label: 'Passport Photo Resizer',
+    shortDesc: 'Format 3.5x4.5cm, 2x2 inch & 20KB–50KB visa/exam photos locally without uploads.',
+    eyebrow: 'PASSPORT, VISA & EXAM PHOTO MAKER',
+    title: 'Passport Photo Resizer Online — 3.5x4.5cm, 20KB to 50KB | ToolValueLab Images',
+    metaDescription: 'Create passport, visa, PAN, SSC, UPSC and GATE photos at exact 3.5x4.5cm (413x531px) or 2x2 inch dimensions under 20KB or 50KB privately in your browser.',
+    h1: 'Format passport photos to exact size & KB.',
+    intro: 'Government portals, visas, SSC, UPSC and GATE exams enforce strict pixel ratios and KB limits. Crop-fit portraits to 3.5x4.5cm (413x531 px), 200x230 px or 2x2 inch under 20 KB or 50 KB without uploading identity photos.',
+    howToSteps: [
+      'Upload your portrait photo directly from phone or computer (processed locally).',
+      'Pick an exam or visa preset (India 3.5x4.5cm, SSC 200x230px, PAN 3.5x2.5cm, or US 2x2in).',
+      'Adjust the optional KB limit (20 KB, 50 KB, or custom) so forms accept the file immediately.',
+      'Download your formatted JPG photo with verified pixel dimensions and exact KB size.'
+    ],
+    faqs: [
+      {
+        question: 'What pixel size equals 3.5 x 4.5 cm at 300 DPI for Indian portals?',
+        answer: 'At standard 300 DPI print resolution, 3.5 cm by 4.5 cm converts cleanly to 413 by 531 pixels. Many SSC and UPSC online forms also specify compact screen limits like 200 by 230 pixels under 20 KB to 50 KB.'
+      },
+      {
+        question: 'Does the passport resizer stretch my face when changing proportions?',
+        answer: 'No. It performs centered aspect-preserving cropping so proportions stay natural and distortion-free before compressing to your exact KB limit.'
+      },
+      {
+        question: 'Are passport photos or ID portraits ever sent to a cloud server?',
+        answer: 'Never. All cropping, scaling and JPG compression runs inside your own browser tab with zero server uploads.'
+      }
+    ],
+    relatedToolNote: 'Need to match handwritten signatures too? Pair with our Signature Resizer for 140x60px (10–20 KB) exam uploads.'
+  },
+  {
+    slug: 'signature-resizer',
+    label: 'Signature Resizer (KB/px)',
+    shortDesc: 'Resize scanned signatures to 140x60px, 280x80px & 10KB–20KB with clean white paper.',
+    eyebrow: 'EXAM & PAN SIGNATURE RESIZER',
+    title: 'Signature Resizer Online — 140x60px, 10KB–20KB for SSC, PAN, GATE | ToolValueLab Images',
+    metaDescription: 'Resize and brighten scanned signatures to exact 140x60px or 280x80px under 20KB or 50KB for SSC, IBPS, GATE, NEET and PAN portals privately offline.',
+    h1: 'Resize & clean signatures to 10KB–20KB.',
+    intro: 'Exam and PAN application forms reject blurry or oversized phone scans of signatures. Fit your signature cleanly inside 140x60 px, 280x80 px or PAN 4.5x2 cm without clipping ink strokes, lighten grey paper shadows, and hit strict 20 KB caps locally.',
+    howToSteps: [
+      'Select your photographed or scanned signature image from your device.',
+      'Choose a portal preset (SSC/IBPS 140x60px, GATE/NEET 280x80px, PAN 4.5x2cm, or Custom).',
+      'Leave Clean Paper Background enabled to brighten dark mobile shadows onto crisp white paper.',
+      'Download your crisp JPG signature well inside the portal KB ceiling.'
+    ],
+    faqs: [
+      {
+        question: 'How do I resize a signature to 140x60 pixels under 20 KB?',
+        answer: 'Select the SSC / IBPS (140x60 px, ≤20 KB) preset, keep Clean Paper Background enabled if your phone photo looks dim, and click Process. Your whole signature fits inside a 140x60 white canvas cleanly.'
+      },
+      {
+        question: 'Will Clean Fit crop off the edges of my signature?',
+        answer: 'No. Unlike portrait crops, the Signature Resizer uses aspect-preserving contain scaling onto a solid white background so every stroke stays intact.'
+      },
+      {
+        question: 'Is uploading my personal signature safe?',
+        answer: 'Nothing is uploaded anywhere. All processing happens strictly inside browser memory on your computer or smartphone.'
+      }
+    ],
+    relatedToolNote: 'Built for PAN NSDL/UTIITSL, SSC CGL, IBPS, RRB, GATE and university admission forms.'
+  },
+  {
+    slug: 'crop-image',
+    label: 'Crop Image by Ratio',
+    shortDesc: 'Center-crop photos cleanly to 1:1, 4:5, 16:9, 9:16 Reels or custom pixel frames.',
+    eyebrow: 'ASPECT RATIO PHOTO CROPPER',
+    title: 'Crop Image Online Free — 1:1, 16:9, 4:5 & 9:16 Ratio Presets | ToolValueLab Images',
+    metaDescription: 'Crop JPG, PNG and WebP images to exact 1:1 square, 4:5 Instagram, 16:9 YouTube, 9:16 Reels or custom pixel dimensions locally with batch ZIP export.',
+    h1: 'Crop photos to exact ratios in-browser.',
+    intro: 'Frame multiple photos uniformly for social feeds, thumbnails, e-commerce product squares or vertical Reels without stretching subjects or uploading originals.',
+    howToSteps: [
+      'Add up to 30 JPG, PNG or WebP images directly from your device.',
+      'Pick a framing preset (1:1 Square, 4:5 Portrait, 16:9 Widescreen, 9:16 Story) or custom pixels.',
+      'Choose PNG, JPG or WebP output format depending on transparency or size needs.',
+      'Run cropping locally and download individual images or a single ZIP archive.'
+    ],
+    faqs: [
+      {
+        question: 'Does cropping by aspect ratio stretch or distort the image?',
+        answer: 'No. The tool uses centered aspect-ratio cropping, trimming equal edges symmetrically so subjects maintain natural geometry.'
+      },
+      {
+        question: 'Can I batch-crop dozens of product photos to 1:1 square at once?',
+        answer: 'Yes. Drop up to 30 images together, select 1:1 Square (1080x1080), and export all cropped files cleanly in one ZIP download.'
+      },
+      {
+        question: 'Which output format should I choose after cropping?',
+        answer: 'Choose PNG when keeping transparent logos crisp, JPG for smaller photographic uploads, or WebP for lightweight modern web pages.'
+      }
+    ],
+    relatedToolNote: 'Ideal for consistent product cards, YouTube thumbnails, Instagram carousels and social headers.'
   }
 ];
 

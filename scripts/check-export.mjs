@@ -21,13 +21,16 @@ const paths = [
   '/resize-image/',
   '/svg-to-png/',
   '/remove-exif/',
+  '/passport-photo-resizer/',
+  '/signature-resizer/',
+  '/crop-image/',
   '/image-to-pdf/',
   '/pdf-to-image/',
   '/about/',
   '/contact/',
   '/privacy/',
 ];
-assert.deepEqual(urls.map(url => url.pathname).sort(), [...paths].sort(), 'Sitemap must contain all sixteen public canonical pages');
+assert.deepEqual(urls.map(url => url.pathname).sort(), [...paths].sort(), 'Sitemap must contain all nineteen public canonical pages');
 const origin = urls[0].origin;
 if (release) {
   const configuredOrigin = process.env.NEXT_PUBLIC_SITE_URL?.trim();

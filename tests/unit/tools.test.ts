@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { extraTools, getExtraToolBySlug } from '@/config/extra-tools';
-import { calculateTargetDimensions, parseSvgDimensions, sanitizeSvgText } from '@/lib/tools/image-processor';
+import { calculateCropRect, calculateTargetDimensions, parseSvgDimensions, sanitizeSvgText } from '@/lib/tools/image-processor';
 import { inspectImageMetadata, isJpeg, isPng, stripJpegMetadata, stripPngMetadata } from '@/lib/tools/metadata-stripper';
 
 function buildJpegWithExif(baseJpg: Uint8Array): Uint8Array {
@@ -97,12 +97,54 @@ describe('resize & svg calculation helpers', () => {
   });
 });
 
+describe('crop and fit rectangle calculations', () => {
+  it('centers source cover-crop without stretching aspect ratios', () => {
+    // Wide 1600x800 cropped into 1:1 (1080x1080) should crop middle 800x800
+    expect(calculateCropRect(1600, 800, 1080, 1080, 'cover')).toEqual({
+      sx: 400,
+      sy: 0,
+      sw: 800,
+      sh: 800,
+      dx: 0,
+      dy: 0,
+      dw: 1080,
+      dh: 1080,
+    });
+
+    // Portrait 800x1200 cropped into 16:9 (1920x1080) should keep full width and crop middle height
+    expect(calculateCropRect(800, 1200, 1920, 1080, 'cover')).toEqual({
+      sx: 0,
+      sy: 375,
+      sw: 800,
+      sh: 450,
+      dx: 0,
+      dy: 0,
+      dw: 1920,
+      dh: 1080,
+    });
+  });
+
+  it('centers contain placement for signatures without clipping edges', () => {
+    // 400x100 signature fitted into 140x60 box -> scaled 0.35 -> 140x35 centered vertically
+    expect(calculateCropRect(400, 100, 140, 60, 'contain')).toEqual({
+      sx: 0,
+      sy: 0,
+      sw: 400,
+      sh: 100,
+      dx: 0,
+      dy: 12,
+      dw: 140,
+      dh: 35,
+    });
+  });
+});
+
 describe('extra SEO tool routes integrity', () => {
-  it('defines four unique live extra tools with valid FAQs and steps', () => {
-    expect(extraTools).toHaveLength(4);
-    expect(new Set(extraTools.map(t => t.slug)).size).toBe(4);
-    expect(new Set(extraTools.map(t => t.title)).size).toBe(4);
-    expect(new Set(extraTools.map(t => t.metaDescription)).size).toBe(4);
+  it('defines seven unique live extra tools with valid FAQs and steps', () => {
+    expect(extraTools).toHaveLength(7);
+    expect(new Set(extraTools.map(t => t.slug)).size).toBe(7);
+    expect(new Set(extraTools.map(t => t.title)).size).toBe(7);
+    expect(new Set(extraTools.map(t => t.metaDescription)).size).toBe(7);
     for (const tool of extraTools) {
       expect(getExtraToolBySlug(tool.slug)).toBeDefined();
       expect(tool.howToSteps.length).toBeGreaterThanOrEqual(4);

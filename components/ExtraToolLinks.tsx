@@ -8,8 +8,8 @@ export default function ExtraToolLinks({ currentSlug }: { currentSlug?: string }
     <section id="optimize" className="section pdf-tool-links" aria-labelledby="extra-tools-title">
       <div className="section-heading">
         <span className="eyebrow">OPTIMIZE &amp; PRIVACY TOOLS</span>
-        <h2 id="extra-tools-title">Compress, resize, vector &amp; EXIF privacy.</h2>
-        <p>Four local utilities designed to shrink files, match portal dimensions, and scrub hidden metadata with zero uploads.</p>
+        <h2 id="extra-tools-title">Compress, resize, passport, signature, crop &amp; EXIF.</h2>
+        <p>Seven private browser utilities to hit exact KB caps, format portal photos/signatures, crop ratios, export SVGs, and strip metadata locally.</p>
       </div>
       <div className="pdf-tool-grid">
         {items.map(tool => (

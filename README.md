@@ -1,6 +1,13 @@
-# ToolValueLab Images
+# ToolValueLab Images ([images.toolvaluelab.com](https://images.toolvaluelab.com/))
 
-A static Next.js image converter. JPG/JPEG, PNG and still WebP files are decoded and encoded in the visitor's browser. There is no image-upload API, database, account requirement or third-party processing service.
+A static Next.js image converter, compressor, passport/signature formatter, cropper, EXIF scrubber, and PDF toolkit. JPG/JPEG, PNG, SVG and WebP files are decoded and encoded strictly in the visitor's browser — zero upload APIs, zero accounts, zero server storage.
+
+## Live Tools & Routes
+
+- Format Converters: `/`, `/png-to-jpg/`, `/jpg-to-png/`, `/webp-to-jpg/`, `/webp-to-png/`, `/png-to-webp/`, `/jpg-to-webp/`
+- Optimize & Document Tools: `/compress-image/`, `/resize-image/`, `/passport-photo-resizer/`, `/signature-resizer/`, `/crop-image/`, `/svg-to-png/`, `/remove-exif/`
+- PDF Tools: `/image-to-pdf/`, `/pdf-to-image/`
+- Editorial & Policy: `/about/`, `/privacy/`, `/contact/`
 
 ## Run
 
@@ -11,7 +18,7 @@ npm ci
 npm run dev
 ```
 
-Open http://localhost:3000. Supported routes: `/`, `/png-to-jpg/`, `/jpg-to-png/`, `/webp-to-jpg/`, `/webp-to-png/`, `/png-to-webp/`, `/jpg-to-webp/`, `/about/`, `/privacy/`, `/contact/`.
+Open http://localhost:3000.
 
 ## Verify and build
 

@@ -210,3 +210,173 @@ export async function compressImageFile(
   }
   return { ...smallestOverall!, hitTarget: false };
 }
+
+export interface CropRect {
+  sx: number;
+  sy: number;
+  sw: number;
+  sh: number;
+  dx: number;
+  dy: number;
+  dw: number;
+  dh: number;
+}
+
+export function calculateCropRect(
+  srcWidth: number,
+  srcHeight: number,
+  targetWidth: number,
+  targetHeight: number,
+  fitMode: 'cover' | 'contain'
+): CropRect {
+  validateDimensions(srcWidth, srcHeight);
+  validateDimensions(targetWidth, targetHeight);
+
+  if (fitMode === 'cover') {
+    const srcAspect = srcWidth / srcHeight;
+    const dstAspect = targetWidth / targetHeight;
+    if (srcAspect > dstAspect) {
+      const sw = Math.max(1, Math.round(srcHeight * dstAspect));
+      const sx = Math.max(0, Math.floor((srcWidth - sw) / 2));
+      return { sx, sy: 0, sw, sh: srcHeight, dx: 0, dy: 0, dw: targetWidth, dh: targetHeight };
+    }
+    const sh = Math.max(1, Math.round(srcWidth / dstAspect));
+    const sy = Math.max(0, Math.floor((srcHeight - sh) / 2));
+    return { sx: 0, sy, sw: srcWidth, sh, dx: 0, dy: 0, dw: targetWidth, dh: targetHeight };
+  }
+
+  const scale = Math.min(targetWidth / srcWidth, targetHeight / srcHeight);
+  const dw = Math.max(1, Math.round(srcWidth * scale));
+  const dh = Math.max(1, Math.round(srcHeight * scale));
+  const dx = Math.floor((targetWidth - dw) / 2);
+  const dy = Math.floor((targetHeight - dh) / 2);
+  return { sx: 0, sy: 0, sw: srcWidth, sh: srcHeight, dx, dy, dw, dh };
+}
+
+async function renderFittedCanvasBlob(
+  file: Blob,
+  srcWidth: number,
+  srcHeight: number,
+  targetWidth: number,
+  targetHeight: number,
+  format: Format,
+  quality: number,
+  fitMode: 'cover' | 'contain',
+  cleanInk: boolean,
+  background = '#ffffff'
+): Promise<Blob> {
+  const rect = calculateCropRect(srcWidth, srcHeight, targetWidth, targetHeight, fitMode);
+  const url = URL.createObjectURL(file);
+  const image = new Image();
+  const canvas = document.createElement('canvas');
+  try {
+    image.src = url;
+    await image.decode();
+    canvas.width = targetWidth;
+    canvas.height = targetHeight;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) throw new Error('Canvas unavailable in this browser.');
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    if (format === 'jpg' || fitMode === 'contain' || cleanInk) {
+      ctx.fillStyle = background;
+      ctx.fillRect(0, 0, targetWidth, targetHeight);
+    }
+    if (cleanInk && 'filter' in ctx) {
+      ctx.filter = 'grayscale(100%) contrast(155%) brightness(112%)';
+    }
+    ctx.drawImage(image, rect.sx, rect.sy, rect.sw, rect.sh, rect.dx, rect.dy, rect.dw, rect.dh);
+    ctx.filter = 'none';
+    const blob = await new Promise<Blob>((resolve, reject) => {
+      canvas.toBlob(b => (b ? resolve(b) : reject(new Error('Failed to encode image.'))), MIME[format], quality);
+    });
+    await verifyOutput(blob, format);
+    return blob;
+  } finally {
+    URL.revokeObjectURL(url);
+    image.src = '';
+    canvas.width = 1;
+    canvas.height = 1;
+  }
+}
+
+export async function fitAndCompressImageFile(
+  file: File,
+  srcWidth: number,
+  srcHeight: number,
+  options: {
+    targetWidth: number;
+    targetHeight: number;
+    format: Format;
+    fitMode: 'cover' | 'contain';
+    targetKb?: number;
+    cleanInk?: boolean;
+    background?: string;
+  }
+): Promise<{ blob: Blob; width: number; height: number; hitTarget: boolean }> {
+  const { targetWidth, targetHeight, format, fitMode, targetKb, cleanInk = false, background = '#ffffff' } = options;
+
+  if (!targetKb || format === 'png') {
+    const blob = await renderFittedCanvasBlob(
+      file,
+      srcWidth,
+      srcHeight,
+      targetWidth,
+      targetHeight,
+      format,
+      0.92,
+      fitMode,
+      cleanInk,
+      background
+    );
+    return {
+      blob,
+      width: targetWidth,
+      height: targetHeight,
+      hitTarget: !targetKb || blob.size <= targetKb * 1024,
+    };
+  }
+
+  const targetBytes = Math.max(2048, targetKb * 1024);
+  let low = 0.12;
+  let high = 0.94;
+  const minBlob = await renderFittedCanvasBlob(
+    file,
+    srcWidth,
+    srcHeight,
+    targetWidth,
+    targetHeight,
+    format,
+    low,
+    fitMode,
+    cleanInk,
+    background
+  );
+  if (minBlob.size > targetBytes) {
+    return { blob: minBlob, width: targetWidth, height: targetHeight, hitTarget: false };
+  }
+
+  let bestBlob = minBlob;
+  for (let step = 0; step < 6; step++) {
+    const mid = (low + high) / 2;
+    const probe = await renderFittedCanvasBlob(
+      file,
+      srcWidth,
+      srcHeight,
+      targetWidth,
+      targetHeight,
+      format,
+      mid,
+      fitMode,
+      cleanInk,
+      background
+    );
+    if (probe.size <= targetBytes) {
+      bestBlob = probe;
+      low = mid;
+    } else {
+      high = mid;
+    }
+  }
+  return { blob: bestBlob, width: targetWidth, height: targetHeight, hitTarget: true };
+}
