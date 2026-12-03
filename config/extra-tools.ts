@@ -17,6 +17,7 @@ export interface ExtraToolPage {
   howToSteps: string[];
   faqs: { question: string; answer: string }[];
   relatedToolNote: string;
+  guideLink?: { href: string; label: string; description: string };
 }
 
 export const extraTools: ExtraToolPage[] = [
@@ -177,7 +178,12 @@ export const extraTools: ExtraToolPage[] = [
         answer: 'Never. All cropping, scaling and JPG compression runs inside your own browser tab with zero server uploads.'
       }
     ],
-    relatedToolNote: 'Need to match handwritten signatures too? Pair with our Signature Resizer for 140x60px (10–20 KB) exam uploads.'
+    relatedToolNote: 'Need to match handwritten signatures too? Pair with our Signature Resizer for 140x60px (10–20 KB) exam uploads.',
+    guideLink: {
+      href: 'https://nexilolabs.com/ssc-cgl-upsc-gate-photo-signature-size-guide-2026/',
+      label: 'SSC CGL, UPSC, GATE & IBPS Photo & Signature Size Rules (2026)',
+      description: 'Need exact 2026 exam portal pixel & KB limits?',
+    },
   },
   {
     slug: 'signature-resizer',
@@ -208,7 +214,12 @@ export const extraTools: ExtraToolPage[] = [
         answer: 'Nothing is uploaded anywhere. All processing happens strictly inside browser memory on your computer or smartphone.'
       }
     ],
-    relatedToolNote: 'Built for PAN NSDL/UTIITSL, SSC CGL, IBPS, RRB, GATE and university admission forms.'
+    relatedToolNote: 'Built for PAN NSDL/UTIITSL, SSC CGL, IBPS, RRB, GATE and university admission forms.',
+    guideLink: {
+      href: 'https://nexilolabs.com/ssc-cgl-upsc-gate-photo-signature-size-guide-2026/',
+      label: '2026 Exam Portal Photo & Signature Size Matrix (SSC, IBPS, UPSC, GATE)',
+      description: 'Check official signature pixel dimensions & black-ink rules:',
+    },
   },
   {
     slug: 'crop-image',

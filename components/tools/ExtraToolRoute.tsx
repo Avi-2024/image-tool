@@ -36,6 +36,12 @@ export default function ExtraToolRoute({
           <span className="eyebrow">HOW IT WORKS</span>
           <h2>Simple local steps. Private by design.</h2>
           <p>{tool.relatedToolNote}</p>
+          {tool.guideLink && (
+            <p className="guide-link-note">
+              {tool.guideLink.description}{' '}
+              <a href={tool.guideLink.href}>{tool.guideLink.label}</a>
+            </p>
+          )}
         </div>
         <ol className="steps">
           {tool.howToSteps.map((step, index) => (
