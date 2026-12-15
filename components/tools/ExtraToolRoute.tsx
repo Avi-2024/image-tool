@@ -34,7 +34,7 @@ export default function ExtraToolRoute({
       <section className="section how-section">
         <div className="section-heading">
           <span className="eyebrow">HOW IT WORKS</span>
-          <h2>Simple local steps. Private by design.</h2>
+          <h2>How to use {tool.label} privately in your browser</h2>
           <p>{tool.relatedToolNote}</p>
           {tool.guideLink && (
             <p className="guide-link-note">

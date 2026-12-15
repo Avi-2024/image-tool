@@ -156,7 +156,7 @@ export const extraTools: ExtraToolPage[] = [
     eyebrow: 'PASSPORT, VISA & EXAM PHOTO MAKER',
     title: 'Passport Photo Resizer — 3.5x4.5cm, 200x230px & 20–50 KB',
     metaDescription: 'Create passport, visa, PAN, SSC, UPSC and GATE photos at exact 3.5x4.5cm (413x531px) or 200x230px under 20KB or 50KB privately in your browser.',
-    h1: 'Format passport photos to exact size & KB.',
+    h1: 'Passport Photo Resizer: 3.5×4.5cm, 200×230px & 20–50 KB.',
     intro: 'Government portals, visas, SSC, UPSC and GATE exams enforce strict pixel ratios and KB limits. Crop-fit portraits to 3.5x4.5cm (413x531 px), 200x230 px or 2x2 inch under 20 KB or 50 KB without uploading identity photos.',
     howToSteps: [
       'Upload your portrait photo directly from phone or computer (processed locally).',
@@ -168,6 +168,10 @@ export const extraTools: ExtraToolPage[] = [
       {
         question: 'What pixel size equals 3.5 x 4.5 cm at 300 DPI for Indian portals?',
         answer: 'At standard 300 DPI print resolution, 3.5 cm by 4.5 cm converts cleanly to 413 by 531 pixels. Many SSC and UPSC online forms also specify compact screen limits like 200 by 230 pixels under 20 KB to 50 KB.'
+      },
+      {
+        question: 'How do I resize a passport photo to 20 KB – 50 KB for IBPS, SBI, or PAN?',
+        answer: 'Pick the SSC/IBPS (200x230 px) or PAN NSDL (213x213 px) preset, set the target KB ceiling to 20 KB or 50 KB, and download the JPG file instantly without losing facial clarity.'
       },
       {
         question: 'Does the passport resizer stretch my face when changing proportions?',
@@ -192,7 +196,7 @@ export const extraTools: ExtraToolPage[] = [
     eyebrow: 'EXAM & PAN SIGNATURE RESIZER',
     title: 'Signature Resizer & Sign Size Converter (140x60px, 10–20 KB)',
     metaDescription: 'Free online sign size converter: resize signatures to exact 140x60 pixels in 20 KB or 280x80px under 50 KB for SSC, IBPS, GATE and PAN forms offline.',
-    h1: 'Resize & clean signatures to 10KB–20KB.',
+    h1: 'Signature Resizer & Sign Size Converter: 140×60px in 10–20 KB.',
     intro: 'Exam and PAN application forms reject blurry or oversized phone scans of signatures. Fit your signature cleanly inside 140x60 px, 280x80 px or PAN 4.5x2 cm without clipping ink strokes, lighten grey paper shadows, and hit strict 20 KB caps locally.',
     howToSteps: [
       'Select your photographed or scanned signature image from your device.',
@@ -204,6 +208,14 @@ export const extraTools: ExtraToolPage[] = [
       {
         question: 'How do I resize a signature to 140x60 pixels under 20 KB?',
         answer: 'Select the SSC / IBPS (140x60 px, ≤20 KB) preset, keep Clean Paper Background enabled if your phone photo looks dim, and click Process. Your whole signature fits inside a 140x60 white canvas cleanly.'
+      },
+      {
+        question: 'Can I use this sign size converter for NSDL/UTIITSL PAN and GATE 280x80px?',
+        answer: 'Yes. Switch the preset to PAN (4.5x2 cm) or GATE/NEET (280x80 px) to hit exact portal pixel dimensions and 10 KB–60 KB limits in one click.'
+      },
+      {
+        question: 'Why do portals reject 140x60 pixel signatures even when the file is under 20 KB?',
+        answer: 'Common rejections happen due to PNG format instead of JPG, dark grey phone-camera backgrounds, or signing in ALL CAPITAL letters. Export as JPG with Clean Paper Background enabled.'
       },
       {
         question: 'Will Clean Fit crop off the edges of my signature?',
