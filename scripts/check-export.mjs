@@ -29,8 +29,12 @@ const paths = [
   '/about/',
   '/contact/',
   '/privacy/',
+  '/signature-resizer-140x60-20kb/',
+  '/pan-card-photo-signature-resizer/',
+  '/compress-image-to-20kb/',
+  '/compress-image-to-50kb/',
 ];
-assert.deepEqual(urls.map(url => url.pathname).sort(), [...paths].sort(), 'Sitemap must contain all nineteen public canonical pages');
+assert.deepEqual(urls.map(url => url.pathname).sort(), [...paths].sort(), 'Sitemap must contain all twenty-three public canonical pages');
 const origin = urls[0].origin;
 if (release) {
   const configuredOrigin = process.env.NEXT_PUBLIC_SITE_URL?.trim();
