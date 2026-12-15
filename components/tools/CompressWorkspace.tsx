@@ -19,10 +19,10 @@ interface CompressItem {
   result?: { blob: Blob; width: number; height: number; hitTarget: boolean };
 }
 
-export default function CompressWorkspace() {
+export default function CompressWorkspace({ initialTargetKb = 50 }: { initialTargetKb?: number }) {
   const [items, setItems] = useState<CompressItem[]>([]);
   const [mode, setMode] = useState<'targetKb' | 'quality'>('targetKb');
-  const [targetKb, setTargetKb] = useState<number>(50);
+  const [targetKb, setTargetKb] = useState<number>(initialTargetKb);
   const [quality, setQuality] = useState<number>(0.72);
   const [format, setFormat] = useState<'jpg' | 'webp'>('jpg');
   const [busy, setBusy] = useState(false);

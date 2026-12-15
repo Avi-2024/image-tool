@@ -6,7 +6,11 @@ export interface ExtraToolPage {
     | 'remove-exif'
     | 'passport-photo-resizer'
     | 'signature-resizer'
-    | 'crop-image';
+    | 'crop-image'
+    | 'signature-resizer-140x60-20kb'
+    | 'pan-card-photo-signature-resizer'
+    | 'compress-image-to-20kb'
+    | 'compress-image-to-50kb';
   label: string;
   shortDesc: string;
   eyebrow: string;
@@ -263,6 +267,140 @@ export const extraTools: ExtraToolPage[] = [
       }
     ],
     relatedToolNote: 'Ideal for consistent product cards, YouTube thumbnails, Instagram carousels and social headers.'
+  },
+  {
+    slug: 'signature-resizer-140x60-20kb',
+    label: '140×60 Signature Resizer (20 KB)',
+    shortDesc: 'Pre-configured 140×60 px (10–20 KB) signature converter for SSC, IBPS & SBI.',
+    eyebrow: 'SSC & IBPS 140×60 PX PRESET',
+    title: '140×60 Pixels Signature Resizer in 20 KB — Free Sign Converter',
+    metaDescription: 'Resize signature to exact 140×60 pixels in 10 KB – 20 KB JPG for SSC CGL, CHSL, IBPS, SBI PO and RRB forms offline in your browser with zero uploads.',
+    h1: 'Resize Signature to 140×60 Pixels in 20 KB.',
+    intro: 'Pre-loaded with the exact 140×60 px and ≤20 KB JPG preset required by SSC, IBPS, SBI and RRB portals. Clean grey phone-camera paper shadows onto crisp white without clipping any ink strokes.',
+    howToSteps: [
+      'Drop your scanned or phone-clicked signature image (processed locally in browser).',
+      'Keep the pre-selected SSC / IBPS (140×60px, ≤20KB) preset and Clean Paper Background enabled.',
+      'Click Process to scale your full signature cleanly onto a 140×60 white canvas.',
+      'Download the verified JPG file under 20 KB and upload directly to the exam portal.'
+    ],
+    faqs: [
+      {
+        question: 'How do I resize a signature to 140x60 pixels under 20 KB?',
+        answer: 'Drop your signature image into this pre-configured 140x60 px (≤20 KB) tool and click Process. It fits your entire signature proportionally onto a 140x60 px white JPG under 20 KB without cropping.'
+      },
+      {
+        question: 'Why does SSC or IBPS reject my 140x60 signature upload?',
+        answer: 'Portals reject signatures saved as PNG instead of JPG, signed in ALL CAPITAL letters, or photographed on dim grey paper. Keep Clean Paper Background checked and export as JPG.'
+      },
+      {
+        question: 'Is my personal signature uploaded to any server?',
+        answer: 'No. Every pixel resize and KB compression step runs inside your own browser tab with zero cloud uploads.'
+      }
+    ],
+    relatedToolNote: 'Pre-set for SSC CGL, CHSL, MTS, IBPS PO/Clerk, SBI and RRB online forms.',
+    guideLink: {
+      href: 'https://nexilolabs.com/ssc-cgl-upsc-gate-photo-signature-size-guide-2026/',
+      label: 'SSC CGL, IBPS & GATE Photo & Signature Size Rules (2026)',
+      description: 'Need full 2026 portal rules?'
+    }
+  },
+  {
+    slug: 'pan-card-photo-signature-resizer',
+    label: 'PAN Card Photo & Sign Resizer',
+    shortDesc: 'Format NSDL (Protean) & UTIITSL PAN photos & signatures to exact px & KB.',
+    eyebrow: 'NSDL & UTIITSL PAN PRESET',
+    title: 'PAN Card Photo & Signature Resizer — NSDL & UTIITSL (20–50 KB)',
+    metaDescription: 'Resize PAN card photo and signature for NSDL (Protean) and UTIITSL portals in your browser. Hit exact 213×213px / 3.5×2.5cm and ≤50KB JPG limits privately.',
+    h1: 'PAN Card Photo & Signature Resizer (NSDL / UTIITSL).',
+    intro: 'Pre-configured for Indian PAN card applications on Protean (NSDL) and UTIITSL. Convert phone portraits and signatures into crisp JPGs within 20 KB–50 KB limits locally without uploading sensitive ID scans.',
+    howToSteps: [
+      'Select your portrait photo or switch to Signature Resizer for the black-ink signature scan.',
+      'Use the pre-selected PAN NSDL preset (≤50 KB JPG) or adjust custom pixel/KB targets.',
+      'Preview dimensions and file size directly inside the browser.',
+      'Download your compliant JPG file ready for NSDL or UTIITSL upload.'
+    ],
+    faqs: [
+      {
+        question: 'What photo and signature size do NSDL and UTIITSL PAN portals require?',
+        answer: 'NSDL (Protean) accepts 3.5x2.5 cm (200 DPI) JPEG photos under 50 KB, while UTIITSL requires 213x213 px (300 DPI) JPEG photos under 30 KB and black-ink signatures under 60 KB.'
+      },
+      {
+        question: 'Is it safe to resize my PAN card photo and signature online here?',
+        answer: 'Yes. Unlike server-based tools, everything runs 100% locally in browser memory—your photo and signature never leave your device.'
+      },
+      {
+        question: 'Need to resize your PAN signature separately?',
+        answer: 'Use our 140x60 / PAN Signature Resizer preset to whiten grey paper shadows and output crisp black-ink JPGs.'
+      }
+    ],
+    relatedToolNote: 'Works for Protean (NSDL), UTIITSL e-PAN, and PAN correction forms.',
+    guideLink: {
+      href: 'https://nexilolabs.com/nsdl-utiitsl-pan-card-photo-signature-resize-guide-2026/',
+      label: 'NSDL & UTIITSL PAN Card Photo & Signature Size Guide (2026)',
+      description: 'Check exact DPI & pixel rules:'
+    }
+  },
+  {
+    slug: 'compress-image-to-20kb',
+    label: 'Compress Image to 20 KB',
+    shortDesc: 'Shrink JPG & WebP photos strictly under 20 KB for forms & portals.',
+    eyebrow: 'STRICT 20 KB TARGET COMPRESSOR',
+    title: 'Compress Image to 20 KB Online Free — Exact KB JPG Shrinker',
+    metaDescription: 'Compress JPG, PNG and WebP photos under 20 KB privately in your browser. Pre-set 20 KB target for govt exam forms, signatures and portals with zero uploads.',
+    h1: 'Compress Image to 20 KB Privately.',
+    intro: 'Pre-configured with a strict 20 KB target ceiling. Drop oversized phone photos or scans to hit ≤20 KB JPG output cleanly inside your browser without uploading personal files.',
+    howToSteps: [
+      'Add one or up to 30 JPG, PNG or WebP images from your device.',
+      'Keep the pre-set 20 KB target size enabled (or adjust to 15 KB / 18 KB).',
+      'Run compression and verify the exact measured KB output on each card.',
+      'Download your ≤20 KB JPG files individually or as a ZIP.'
+    ],
+    faqs: [
+      {
+        question: 'Can a 3 MB phone photo be compressed under 20 KB cleanly?',
+        answer: 'Yes. If pixel dimensions are huge (like 4000x3000 px), pair with Passport or Resize Image first to set portal dimensions (e.g. 200x230 px), then hit 20 KB with crisp visual clarity.'
+      },
+      {
+        question: 'Will the compressed file stay strictly under 20 KB?',
+        answer: 'Yes. Target KB mode iteratively tunes quality so the final file lands under your 20 KB ceiling.'
+      },
+      {
+        question: 'Are compressed images stored on any server?',
+        answer: 'Never. All compression runs locally inside your browser.'
+      }
+    ],
+    relatedToolNote: 'Built for strict 20 KB signature, thumb impression, and exam form limits.'
+  },
+  {
+    slug: 'compress-image-to-50kb',
+    label: 'Compress Image to 50 KB',
+    shortDesc: 'Shrink JPG & WebP photos strictly under 50 KB without uploads.',
+    eyebrow: 'STRICT 50 KB TARGET COMPRESSOR',
+    title: 'Compress Image to 50 KB Online Free — Private JPG Compressor',
+    metaDescription: 'Compress JPG, PNG and WebP images under 50 KB privately in your browser. Pre-set 50 KB target for passport photos, KYC documents and portals with zero uploads.',
+    h1: 'Compress Image to 50 KB Privately.',
+    intro: 'Pre-loaded with a 50 KB target ceiling for passport photos, PAN uploads, banking KYC, and scholarship forms. Compress batches locally in seconds with zero server uploads.',
+    howToSteps: [
+      'Select up to 30 JPG, PNG or WebP images from your phone or computer.',
+      'Keep the pre-configured 50 KB target ceiling enabled.',
+      'Click Compress and inspect the measured output size.',
+      'Download your ≤50 KB files ready for instant portal upload.'
+    ],
+    faqs: [
+      {
+        question: 'Which Indian portals require images under 50 KB?',
+        answer: 'IBPS, SBI PO/Clerk, NSDL PAN, GATE, UPSC and many state scholarship portals enforce 20 KB–50 KB JPG ceilings for passport photographs and thumb impressions.'
+      },
+      {
+        question: 'Does 50 KB compression work offline inside my browser?',
+        answer: 'Yes. Everything runs in local Canvas/browser memory with zero cloud uploads.'
+      },
+      {
+        question: 'Can I compress PNG screenshots to 50 KB JPG?',
+        answer: 'Yes. Transparent PNGs convert cleanly onto a solid white background under 50 KB.'
+      }
+    ],
+    relatedToolNote: 'Ideal for 20 KB–50 KB passport photos, KYC scans, and web thumbnails.'
   }
 ];
 

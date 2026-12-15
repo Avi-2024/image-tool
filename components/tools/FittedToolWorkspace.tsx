@@ -55,13 +55,20 @@ interface FittedItem {
   result?: { blob: Blob; width: number; height: number; hitTarget: boolean };
 }
 
-export default function FittedToolWorkspace({ mode }: { mode: FittedToolMode }) {
+export default function FittedToolWorkspace({
+  mode,
+  initialPresetId,
+}: {
+  mode: FittedToolMode;
+  initialPresetId?: string;
+}) {
   const modePresets = PRESETS[mode];
+  const initialPreset = modePresets.find(p => p.id === initialPresetId) || modePresets[0];
   const [items, setItems] = useState<FittedItem[]>([]);
-  const [presetId, setPresetId] = useState<string>(modePresets[0].id);
-  const [targetWidth, setTargetWidth] = useState<number>(modePresets[0].width);
-  const [targetHeight, setTargetHeight] = useState<number>(modePresets[0].height);
-  const [targetKb, setTargetKb] = useState<number>(modePresets[0].targetKb || 0);
+  const [presetId, setPresetId] = useState<string>(initialPreset.id);
+  const [targetWidth, setTargetWidth] = useState<number>(initialPreset.width);
+  const [targetHeight, setTargetHeight] = useState<number>(initialPreset.height);
+  const [targetKb, setTargetKb] = useState<number>(initialPreset.targetKb || 0);
   const [format, setFormat] = useState<Format>(mode === 'crop' ? 'webp' : 'jpg');
   const [cleanInk, setCleanInk] = useState<boolean>(mode === 'signature');
   const [busy, setBusy] = useState(false);
