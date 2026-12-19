@@ -271,9 +271,9 @@ export const extraTools: ExtraToolPage[] = [
   {
     slug: 'signature-resizer-140x60-20kb',
     label: '140×60 Signature Resizer (20 KB)',
-    shortDesc: 'Pre-configured 140×60 px (10–20 KB) signature converter for SSC, IBPS & SBI.',
-    eyebrow: 'SSC & IBPS 140×60 PX PRESET',
-    title: '140×60 Pixels Signature Resizer in 20 KB — Free Sign Converter',
+    shortDesc: 'Pre-configured 140×60 px (10–20 KB) signature converter for SSC, IBPS, SBI & RRB.',
+    eyebrow: 'SSC, IBPS & RRB 140×60 PX PRESET',
+    title: '140×60 Pixels Signature Resizer in 20 KB — SSC, IBPS & RRB',
     metaDescription: 'Resize signature to exact 140×60 pixels in 10 KB – 20 KB JPG for SSC CGL, CHSL, IBPS, SBI PO and RRB forms offline in your browser with zero uploads.',
     h1: 'Resize Signature to 140×60 Pixels in 20 KB.',
     intro: 'Pre-loaded with the exact 140×60 px and ≤20 KB JPG preset required by SSC, IBPS, SBI and RRB portals. Clean grey phone-camera paper shadows onto crisp white without clipping any ink strokes.',
@@ -291,6 +291,10 @@ export const extraTools: ExtraToolPage[] = [
       {
         question: 'Why does SSC or IBPS reject my 140x60 signature upload?',
         answer: 'Portals reject signatures saved as PNG instead of JPG, signed in ALL CAPITAL letters, or photographed on dim grey paper. Keep Clean Paper Background checked and export as JPG.'
+      },
+      {
+        question: 'Is this 140x60 signature resizer valid for RRB NTPC & Railway forms?',
+        answer: 'Yes. Railway Recruitment Board (RRB NTPC, Group D, ALP) portals accept 140x60 px JPG signatures between 10 KB and 20 KB (or 50x20 mm aspect ratio) with black ink on white paper—handled automatically by this preset.'
       },
       {
         question: 'Is my personal signature uploaded to any server?',
