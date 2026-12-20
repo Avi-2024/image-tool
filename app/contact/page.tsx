@@ -17,9 +17,8 @@ export default function Contact() {
       <p className="lead">Tell us which tool you used, what you expected and what happened instead. Keep your original files on your device.</p>
       <h2>What to include in a report</h2>
       <p>Include the tool URL, browser, device, input format and approximate file size. For a failed conversion, copy the error text and list the settings you chose. Remove personal details, filenames and document numbers.</p>
-      {site.contactEmail ? <ContactForm /> : (
-        <p>Email support is currently unavailable. Keep your notes for later and try the steps below.</p>
-      )}
+      <p>Email <a href="mailto:abis39112@gmail.com">abis39112@gmail.com</a> with the tool name in the subject line.</p>
+      {site.contactEmail && <ContactForm />}
       <h2>Why is my signature the right size but still rejected?</h2>
       <p>Pixel dimensions and file size are separate requirements. Check the minimum and maximum KB limits, the required format and the width and height. Use the <Link href="/signature-resizer-140x60-20kb/">140×60 signature preset</Link> only if those dimensions match your form.</p>
       <h2>Why are my PDF pages in the wrong order?</h2>
