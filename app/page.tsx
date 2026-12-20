@@ -12,8 +12,8 @@ import { getLiveConverters } from '@/config/converters';
 import { site } from '@/config/site';
 
 export const metadata = pageMetadata(
-  'Free Image Converter, Compressor & PDF Tool — No Upload | ToolValueLab Images',
-  'Convert JPG, PNG & WebP, compress images to exact 20KB/50KB/100KB limits, resize dimensions, convert SVG to PNG, strip EXIF GPS data and convert PDFs privately in your browser.',
+  'Free Image Converter & Compressor | ToolValueLab Images',
+  'Convert JPG, PNG and WebP, compress photos for 20 KB or 50 KB limits, resize images and make PDFs in your browser. No uploads or sign-up.',
   '/'
 );
 
@@ -24,11 +24,19 @@ const faqs = [
   },
   {
     question: 'Which image and document tools are available?',
-    answer: 'Convert still JPG/JPEG, PNG and WebP images, compress photos to exact target KB sizes (such as 20KB, 50KB or 100KB), resize dimensions, render SVG vectors to high-DPI PNG, strip EXIF/GPS metadata losslessly, and convert between images and PDF. Animated GIF, AVIF and HEIC remain outside scope.'
+    answer: 'Convert still JPG/JPEG, PNG and WebP images, compress photos for file size limits (such as 20KB, 50KB or 100KB), resize dimensions, render SVG vectors to high-DPI PNG, strip EXIF/GPS metadata losslessly, and convert between images and PDF. Animated GIF, AVIF and HEIC remain outside scope.'
   },
   {
     question: 'Will my converted files be smaller?',
     answer: 'It depends on the image and the output format. PNG copies of photographs can be larger. Use our Compress Image to KB tool when you want JPG or WebP files fitted to strict upload limits.'
+  },
+  {
+    question: 'How do I make a photo fit a 20 KB or 50 KB upload limit?',
+    answer: 'Check the required pixel dimensions first. Resize the photo if needed, then open Compress Image to KB, select the limit and choose a permitted output format. Check the downloaded size, dimensions and legibility before submitting.'
+  },
+  {
+    question: 'Can I turn a PDF into images or combine photos into a PDF?',
+    answer: 'Use PDF to images to export selected pages as JPG or PNG. To create one PDF from several photos, use Images to PDF and arrange the files in page order.'
   },
   {
     question: 'Is there a file limit?',
@@ -43,7 +51,7 @@ export default function Home() {
         <div className="hero-copy">
           <span className="eyebrow"><span className="status-dot" />FREE PRIVATE IMAGE TOOLS</span>
           <h1>Convert &amp; optimize images.<br /><span>Keep them private.</span></h1>
-          <p>Convert JPG, PNG, WebP, SVG &amp; PDFs, compress to exact KB,<br className="desktop-break" /> and strip EXIF metadata without uploading your files.</p>
+          <p>Convert JPG, PNG and WebP in your browser.<br className="desktop-break" /> Resize photos, reduce file size or create PDFs without uploading files.</p>
         </div>
         <div className="hero-aside">
           <ShieldCheck className="privacy-symbol" size={30} strokeWidth={1.4} />
@@ -56,7 +64,7 @@ export default function Home() {
       <div className="benefit-strip">
         <div><ShieldCheck size={18} /><span>Locally processed</span></div>
         <div><Layers size={18} /><span>Up to 30 images</span></div>
-        <div><SlidersHorizontal size={18} /><span>Exact KB &amp; quality controls</span></div>
+        <div><SlidersHorizontal size={18} /><span>Size targets &amp; quality controls</span></div>
       </div>
       <ExtraToolLinks />
       <RelatedConverters items={getLiveConverters()} />
@@ -76,7 +84,7 @@ export default function Home() {
       </section>
       <FAQSection faqs={faqs} />
       <JsonLd value={{ '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: site.url }} />
-      <JsonLd value={{ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'ToolValueLab Images Image Converter', url: site.url, applicationCategory: 'MultimediaApplication', operatingSystem: 'Modern web browser', browserRequirements: 'JavaScript and Canvas image encoding required' }} />
+      <JsonLd value={{ '@context': 'https://schema.org', '@type': 'WebApplication', name: site.name, isAccessibleForFree: true, featureList: ['JPG, PNG and WebP conversion', 'Image compression', 'Photo resizing', 'PDF page export'], url: site.url, applicationCategory: 'MultimediaApplication', operatingSystem: 'Modern web browser', browserRequirements: 'JavaScript and Canvas image encoding required' }} />
       <JsonLd value={{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) }} />
     </div>
   );

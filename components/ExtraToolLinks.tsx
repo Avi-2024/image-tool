@@ -9,7 +9,7 @@ export default function ExtraToolLinks({ currentSlug }: { currentSlug?: string }
       <div className="section-heading">
         <span className="eyebrow">OPTIMIZE &amp; PRIVACY TOOLS</span>
         <h2 id="extra-tools-title">Compress, resize, passport, signature, crop &amp; EXIF.</h2>
-        <p>Seven private browser utilities to hit exact KB caps, format portal photos/signatures, crop ratios, export SVGs, and strip metadata locally.</p>
+        <p>Choose a tool to meet a file size limit, format a signature, crop a photo, convert an SVG or remove location data. Files stay in your browser.</p>
       </div>
       <div className="pdf-tool-grid">
         {items.map(tool => (
