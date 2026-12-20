@@ -28,12 +28,12 @@ export const extraTools: ExtraToolPage[] = [
   {
     slug: 'compress-image',
     label: 'Compress Image to KB',
-    shortDesc: 'Shrink JPG, PNG & WebP to exact 20KB, 50KB, 100KB limits locally.',
-    eyebrow: 'EXACT KB IMAGE COMPRESSOR',
-    title: 'Compress Image to Exact KB (20KB, 50KB, 100KB) — Private | ToolValueLab Images',
-    metaDescription: 'Compress JPG, PNG and WebP images to exact file sizes like 20KB, 50KB or 100KB privately in your browser. Batch ZIP download with zero server uploads.',
-    h1: 'Compress images to exact KB. On your device.',
-    intro: 'Reduce image file sizes for online portals, email limits and web pages without uploading photos. Use the quality slider or target exact KB presets like 20 KB, 50 KB and 100 KB.',
+    shortDesc: 'Reduce JPG, PNG and WebP files for 20 KB, 50 KB or 100 KB limits.',
+    eyebrow: 'IMAGE COMPRESSOR',
+    title: 'Compress Images to a KB Limit | ToolValueLab Images',
+    metaDescription: 'Compress JPG, PNG and WebP images for file size limits like 20KB, 50KB or 100KB privately in your browser. Batch ZIP download with zero server uploads.',
+    h1: 'Compress images to a KB limit.',
+    intro: 'Reduce image file sizes for online portals, email limits and web pages without uploading photos. Use the quality slider or choose size presets like 20 KB, 50 KB and 100 KB.',
     howToSteps: [
       'Select JPG, PNG or WebP images directly from your device.',
       'Choose Quality Slider or Exact Target KB (20 KB, 50 KB, 100 KB or custom size).',
@@ -349,7 +349,7 @@ export const extraTools: ExtraToolPage[] = [
     label: 'Compress Image to 20 KB',
     shortDesc: 'Shrink JPG & WebP photos strictly under 20 KB for forms & portals.',
     eyebrow: 'STRICT 20 KB TARGET COMPRESSOR',
-    title: 'Compress Image to 20 KB Online Free — Exact KB JPG Shrinker',
+    title: 'Compress Image to 20 KB Online Free — JPG & WebP',
     metaDescription: 'Compress JPG, PNG and WebP photos under 20 KB privately in your browser. Pre-set 20 KB target for govt exam forms, signatures and portals with zero uploads.',
     h1: 'Compress Image to 20 KB Privately.',
     intro: 'Pre-configured with a strict 20 KB target ceiling. Drop oversized phone photos or scans to hit ≤20 KB JPG output cleanly inside your browser without uploading personal files.',
@@ -362,11 +362,11 @@ export const extraTools: ExtraToolPage[] = [
     faqs: [
       {
         question: 'Can a 3 MB phone photo be compressed under 20 KB cleanly?',
-        answer: 'Yes. If pixel dimensions are huge (like 4000x3000 px), pair with Passport or Resize Image first to set portal dimensions (e.g. 200x230 px), then hit 20 KB with crisp visual clarity.'
+        answer: 'Start by resizing the photo to the required pixel dimensions. Compress it with the 20 KB preset, then zoom in to check small details. A large photo can lose fine detail at this size.'
       },
       {
         question: 'Will the compressed file stay strictly under 20 KB?',
-        answer: 'Yes. Target KB mode iteratively tunes quality so the final file lands under your 20 KB ceiling.'
+        answer: '20 KB is a maximum target. The output may be smaller. Check the measured size and pixel dimensions before uploading, especially if the form also specifies a minimum size.'
       },
       {
         question: 'Are compressed images stored on any server?',
@@ -392,8 +392,8 @@ export const extraTools: ExtraToolPage[] = [
     ],
     faqs: [
       {
-        question: 'Which Indian portals require images under 50 KB?',
-        answer: 'IBPS, SBI PO/Clerk, NSDL PAN, GATE, UPSC and many state scholarship portals enforce 20 KB–50 KB JPG ceilings for passport photographs and thumb impressions.'
+        question: 'How do I prepare a photo for a form that accepts 20 KB to 50 KB?',
+        answer: 'Check the format and pixel dimensions on the current form. Start with the 50 KB preset. If the result is below 20 KB, return to the original and try a higher quality setting. Verify both limits before submitting.',
       },
       {
         question: 'Does 50 KB compression work offline inside my browser?',
@@ -401,7 +401,7 @@ export const extraTools: ExtraToolPage[] = [
       },
       {
         question: 'Can I compress PNG screenshots to 50 KB JPG?',
-        answer: 'Yes. Transparent PNGs convert cleanly onto a solid white background under 50 KB.'
+        answer: 'Yes. Select JPG output and check the result for readability. JPG does not support transparency, so inspect the background before using the file.'
       }
     ],
     relatedToolNote: 'Ideal for 20 KB–50 KB passport photos, KYC scans, and web thumbnails.'
