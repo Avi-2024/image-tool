@@ -1,3 +1,4 @@
+import UploadCheck from './UploadCheck';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import AdSlot from '@/components/AdSlot';
@@ -30,6 +31,7 @@ export default function ExtraToolRoute({
         <p>{tool.intro}</p>
       </section>
       {workspace}
+      {['signature-resizer','signature-resizer-140x60-20kb','pan-card-photo-signature-resizer','passport-photo-resizer','resize-image','compress-image','compress-image-to-20kb','compress-image-to-50kb'].includes(tool.slug) && <UploadCheck signature={tool.slug==='signature-resizer-140x60-20kb'} />}
       <AdSlot id={`${tool.slug}-below-tool`} slotPosition="below-tool" />
       <section className="section how-section">
         <div className="section-heading">
