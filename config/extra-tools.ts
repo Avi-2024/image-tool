@@ -198,28 +198,28 @@ export const extraTools: ExtraToolPage[] = [
     label: 'Signature Resizer (KB/px)',
     shortDesc: 'Resize scanned signatures to 140x60px, 280x80px & 10KB–20KB with clean white paper.',
     eyebrow: 'EXAM & PAN SIGNATURE RESIZER',
-    title: 'Signature Resizer & Sign Size Converter (140x60px, 10–20 KB)',
-    metaDescription: 'Free online sign size converter: resize signatures to exact 140x60 pixels in 20 KB or 280x80px under 50 KB for SSC, IBPS, GATE and PAN forms offline.',
-    h1: 'Signature Resizer & Sign Size Converter: 140×60px in 10–20 KB.',
-    intro: 'Exam and PAN application forms reject blurry or oversized phone scans of signatures. Fit your signature cleanly inside 140x60 px, 280x80 px or PAN 4.5x2 cm without clipping ink strokes, lighten grey paper shadows, and hit strict 20 KB caps locally.',
+    title: 'Signature Resizer Online – Change Pixel Size & KB',
+    metaDescription: 'Resize a signature to 140×60, 280×80 or custom dimensions. Adjust the JPG size, clean up paper shadows and check the result without uploading your scan.',
+    h1: 'Resize a signature by pixels and file size',
+    intro: 'Check the width, height and file size range on your form. Choose a matching preset or enter custom dimensions, then preview the JPG and check that every stroke is visible.',
     howToSteps: [
       'Select your photographed or scanned signature image from your device.',
       'Choose a portal preset (SSC/IBPS 140x60px, GATE/NEET 280x80px, PAN 4.5x2cm, or Custom).',
       'Leave Clean Paper Background enabled to brighten dark mobile shadows onto crisp white paper.',
-      'Download your crisp JPG signature well inside the portal KB ceiling.'
+      'Check the measured size and preview, then download the JPG.'
     ],
     faqs: [
       {
-        question: 'How do I resize a signature to 140x60 pixels under 20 KB?',
-        answer: 'Select the SSC / IBPS (140x60 px, ≤20 KB) preset, keep Clean Paper Background enabled if your phone photo looks dim, and click Process. Your whole signature fits inside a 140x60 white canvas cleanly.'
+        question: 'Which signature size should I choose?',
+        answer: 'Use the dimensions printed on the form. For a 140×60 pixel requirement, choose the 140×60 preset. For other dimensions, select a matching preset or use Custom.'
       },
       {
-        question: 'Can I use this sign size converter for NSDL/UTIITSL PAN and GATE 280x80px?',
-        answer: 'Yes. Switch the preset to PAN (4.5x2 cm) or GATE/NEET (280x80 px) to hit exact portal pixel dimensions and 10 KB–60 KB limits in one click.'
+        question: 'Can I use a preset for a different form?',
+        answer: 'Yes, if the dimensions, format and file size range match. Check the current instructions before using a preset named after an exam.'
       },
       {
-        question: 'Why do portals reject 140x60 pixel signatures even when the file is under 20 KB?',
-        answer: 'Common rejections happen due to PNG format instead of JPG, dark grey phone-camera backgrounds, or signing in ALL CAPITAL letters. Export as JPG with Clean Paper Background enabled.'
+        question: 'Why can a small JPG still be rejected?',
+        answer: 'Check the minimum file size as well as the maximum. Also verify the pixel dimensions, contrast and image format.'
       },
       {
         question: 'Will Clean Fit crop off the edges of my signature?',
@@ -271,30 +271,30 @@ export const extraTools: ExtraToolPage[] = [
   {
     slug: 'signature-resizer-140x60-20kb',
     label: '140×60 Signature Resizer (20 KB)',
-    shortDesc: 'Pre-configured 140×60 px (10–20 KB) signature converter for SSC, IBPS, SBI & RRB.',
-    eyebrow: 'SSC, IBPS & RRB 140×60 PX PRESET',
-    title: '140×60 Pixels Signature Resizer in 20 KB — SSC, IBPS & RRB',
-    metaDescription: 'Resize signature to exact 140×60 pixels in 10 KB – 20 KB JPG for SSC CGL, CHSL, IBPS, SBI PO and RRB forms offline in your browser with zero uploads.',
-    h1: 'Resize Signature to 140×60 Pixels in 20 KB.',
-    intro: 'Pre-loaded with the exact 140×60 px and ≤20 KB JPG preset required by SSC, IBPS, SBI and RRB portals. Clean grey phone-camera paper shadows onto crisp white without clipping any ink strokes.',
+    shortDesc: 'Start with a 140×60 pixel JPG canvas and a 20 KB size limit.',
+    eyebrow: '140×60 PIXEL JPG PRESET',
+    title: 'Resize Signature to 140×60 Pixels Under 20 KB | JPG',
+    metaDescription: 'Make a 140×60 pixel JPG signature with a 20 KB target in your browser. Check the file size and ink clarity before submitting your form. No upload needed.',
+    h1: 'Resize a signature to 140×60 pixels under 20 KB',
+    intro: 'Choose a signature scan and click Process. This preset fits the signature on a 140×60 pixel white canvas and targets a maximum of 20 KB. Check the final size if your form also requires a minimum of 10 KB.',
     howToSteps: [
       'Drop your scanned or phone-clicked signature image (processed locally in browser).',
       'Keep the pre-selected SSC / IBPS (140×60px, ≤20KB) preset and Clean Paper Background enabled.',
       'Click Process to scale your full signature cleanly onto a 140×60 white canvas.',
-      'Download the verified JPG file under 20 KB and upload directly to the exam portal.'
+      'Check the JPG size against both limits on your form before submitting.'
     ],
     faqs: [
       {
-        question: 'How do I resize a signature to 140x60 pixels under 20 KB?',
-        answer: 'Drop your signature image into this pre-configured 140x60 px (≤20 KB) tool and click Process. It fits your entire signature proportionally onto a 140x60 px white JPG under 20 KB without cropping.'
+        question: 'Does 140×60 pixels mean the file will be exactly 20 KB?',
+        answer: 'No. The pixel dimensions set the width and height. The JPG size depends on the image detail and compression. Check the measured size before submitting.'
       },
       {
-        question: 'Why does SSC or IBPS reject my 140x60 signature upload?',
-        answer: 'Portals reject signatures saved as PNG instead of JPG, signed in ALL CAPITAL letters, or photographed on dim grey paper. Keep Clean Paper Background checked and export as JPG.'
+        question: 'What if my signature is smaller than 10 KB?',
+        answer: 'If the form requires 10–20 KB, a file below 10 KB is outside that range. Try the original scan with less compression and check the dimensions again.'
       },
       {
-        question: 'Is this 140x60 signature resizer valid for RRB NTPC & Railway forms?',
-        answer: 'Yes. Railway Recruitment Board (RRB NTPC, Group D, ALP) portals accept 140x60 px JPG signatures between 10 KB and 20 KB (or 50x20 mm aspect ratio) with black ink on white paper—handled automatically by this preset.'
+        question: 'Why does my signature look too small on the canvas?',
+        answer: 'Wide blank margins take up space on the canvas. Crop excess paper around the signature first, leaving a small margin so the pen strokes remain intact.'
       },
       {
         question: 'Is my personal signature uploaded to any server?',
