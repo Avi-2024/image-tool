@@ -22,7 +22,9 @@ interface CompressItem {
 export default function CompressWorkspace({ initialTargetKb = 50 }: { initialTargetKb?: number }) {
   const [items, setItems] = useState<CompressItem[]>([]);
   const [mode, setMode] = useState<'targetKb' | 'quality'>('targetKb');
-  const [targetKb, setTargetKb] = useState<number>(initialTargetKb);
+  const [target,setTarget]=useState(String(initialTargetKb));
+  const targetKb=Number(target);
+  const invalidTarget=mode==='targetKb' && (!Number.isInteger(targetKb)||targetKb<5||targetKb>5000);
   const [quality, setQuality] = useState<number>(0.72);
   const [format, setFormat] = useState<'jpg' | 'webp'>('jpg');
   const [busy, setBusy] = useState(false);
@@ -88,7 +90,7 @@ export default function CompressWorkspace({ initialTargetKb = 50 }: { initialTar
     setMessage('');
     const snapshot = [...items];
     for (const item of snapshot) {
-      if (!item.preview || !item.width || !item.height) continue;
+      if (item.status === 'completed' || !item.preview || !item.width || !item.height) continue;
       setItems(prev => prev.map(x => (x.id === item.id ? { ...x, status: 'processing', error: undefined } : x)));
       try {
         const res = await compressImageFile(item.file, item.width, item.height, {
@@ -153,7 +155,8 @@ export default function CompressWorkspace({ initialTargetKb = 50 }: { initialTar
         <span className="local-label"><ShieldCheck size={15} />On your device</span>
       </div>
 
-      <div className="settings">
+      {items.length === 0 && <Dropzone from="any" compact={false} disabled={busy || adding} onAdd={handleAdd} />}
+      <div className="settings" style={{paddingTop:items.length?20:0}}>
         <div className="format-controls">
           <fieldset className="field-label output-field is-selected" disabled={busy}>
             <legend>Compression mode</legend>
@@ -182,7 +185,7 @@ export default function CompressWorkspace({ initialTargetKb = 50 }: { initialTar
               <div className="quality-presets" role="group" aria-label="KB presets">
                 {([20, 50, 100, 200] as const).map(kb => (
                   <button key={kb} type="button" aria-pressed={targetKb === kb} disabled={busy}
-                    onClick={() => { setTargetKb(kb); invalidateResults(); }}>
+                    onClick={() => { setTarget(String(kb)); invalidateResults(); }}>
                     {kb} KB
                   </button>
                 ))}
@@ -192,11 +195,12 @@ export default function CompressWorkspace({ initialTargetKb = 50 }: { initialTar
                 type="number"
                 min={5}
                 max={5000}
-                value={targetKb}
+                value={target} aria-invalid={invalidTarget} aria-describedby="kb-help"
                 disabled={busy}
-                onChange={e => { setTargetKb(Math.max(5, Math.min(5000, Number(e.target.value) || 50))); invalidateResults(); }}
+                onChange={e => { setTarget(e.target.value); invalidateResults(); }}
                 style={{ width: '100%', height: '38px', borderRadius: '8px', border: '1px solid var(--border-strong)', background: 'var(--surface)', color: 'var(--text)', padding: '0 10px' }}
               />
+              <small id="kb-help" style={{color:invalidTarget?'var(--error)':'var(--secondary)'}}>{invalidTarget?'Enter a whole number from 5 to 5,000 KB.':'Maximum per image · 5–5,000 KB'}</small>
               <span className="control-note">Scales quality &amp; dimensions cleanly if needed.</span>
             </div>
           ) : (
@@ -217,7 +221,7 @@ export default function CompressWorkspace({ initialTargetKb = 50 }: { initialTar
         </div>
       </div>
 
-      {items.length === 0 && <Dropzone from="any" compact={false} disabled={busy || adding} onAdd={handleAdd} />}
+
 
       {items.length > 0 && (
         <div className="queue-section">
@@ -225,7 +229,7 @@ export default function CompressWorkspace({ initialTargetKb = 50 }: { initialTar
             <span>{items.length} image{items.length === 1 ? '' : 's'}</span>
             <div className="queue-tools">
               <Dropzone from="any" compact disabled={busy || adding} onAdd={handleAdd} />
-              <button type="button" className="text-button" disabled={busy} onClick={clearAll}>Clear all</button>
+              <button type="button" className="text-button" disabled={busy||adding} onClick={clearAll}>Clear all</button>
             </div>
           </div>
           <ul className="file-list">
@@ -241,6 +245,7 @@ export default function CompressWorkspace({ initialTargetKb = 50 }: { initialTar
                     {item.width && item.height ? ` · ${item.width}×${item.height}` : ''}
                     {item.result && (item.result.width !== item.width || item.result.height !== item.height) ? ` → ${item.result.width}×${item.result.height}` : ''}
                   </span>
+                  {item.result && item.preview && <Compare original={item.preview} file={item.file} output={item.result.blob}/>}
                   {item.error && <span className="file-error">{item.error}</span>}
                 </div>
                 <div className="file-result">
@@ -262,7 +267,7 @@ export default function CompressWorkspace({ initialTargetKb = 50 }: { initialTar
                       <Download size={17} /><span className="row-action-label">Download</span>
                     </button>
                   )}
-                  <button type="button" className="icon-button remove-button" aria-label={`Remove ${item.file.name}`} disabled={busy} onClick={() => removeOne(item.id)}>
+                  <button type="button" className="icon-button remove-button" aria-label={`Remove ${item.file.name}`} disabled={busy||adding} onClick={() => removeOne(item.id)}>
                     <X size={16} />
                   </button>
                 </div>
@@ -288,7 +293,7 @@ export default function CompressWorkspace({ initialTargetKb = 50 }: { initialTar
         {items.length > 0 && (
           <div className="batch-actions">
             {readyToRun ? (
-              <button type="button" className="button primary" disabled={busy || adding} onClick={handleCompress}>
+              <button type="button" className="button primary" disabled={busy || adding || invalidTarget} onClick={handleCompress}>
                 Compress images <ArrowRight size={17} />
               </button>
             ) : doneItems.length > 0 ? (
@@ -301,4 +306,40 @@ export default function CompressWorkspace({ initialTargetKb = 50 }: { initialTar
       </div>
     </section>
   );
+}
+
+function Compare({original,file,output}:{original:string;file:File;output:Blob}){
+ const modal=useRef<HTMLDialogElement>(null);
+ const [url,setUrl]=useState('');
+ const [split,setSplit]=useState(50);
+ useEffect(()=>{
+   if(!url)return;
+   modal.current?.showModal();
+   return ()=>URL.revokeObjectURL(url);
+ },[url]);
+ return <>
+ <button type="button" className="text-button" style={{alignSelf:'flex-start',fontWeight:650,textDecoration:'underline',paddingLeft:0}} aria-label={'Compare before and after '+file.name} onClick={()=>{setSplit(50);setUrl(URL.createObjectURL(output));}}>Compare before &amp; after</button>
+ {url && <dialog ref={modal} aria-label="Compare image quality" onClose={()=>setUrl('')} style={{margin:'auto',width:'min(92vw,800px)',maxHeight:'92dvh',overflow:'auto',background:'var(--surface)',color:'var(--text)',padding:'clamp(12px,3vw,24px)',borderRadius:18,border:'1px solid var(--border)',boxShadow:'0 0 0 100vmax #071627a8'}}>
+  <div style={{display:'flex',alignItems:'center',gap:10,justifyContent:'space-between'}}>
+   <strong style={{overflowWrap:'anywhere'}}>{file.name}</strong>
+   <button className="text-button" type="button" onClick={()=>modal.current?.close()}>Close <X size={16}/></button>
+  </div>
+  <div style={{display:'flex',justifyContent:'space-between',gap:12,fontSize:14,margin:'8px 0'}}>
+   <span>Original · {size(file.size)}</span><span>Compressed · {size(output.size)}</span>
+  </div>
+  <div style={{position:'relative',height:'min(46dvh,440px)',overflow:'hidden',background:'#eef2f6',borderRadius:10}}>
+   <Image src={url} alt="Compressed output" fill unoptimized style={{objectFit:'contain'}}/>
+   <div style={{position:'absolute',inset:0,background:'#eef2f6',clipPath:'inset(0 '+(100-split)+'% 0 0)'}}>
+    <Image src={original} alt="Original image" fill unoptimized style={{objectFit:'contain'}}/>
+   </div>
+   <div style={{position:'absolute',insetBlock:0,left:split+'%',width:2,background:'white',boxShadow:'0 0 4px #152238'}}/>
+  </div>
+  <input type="range" min="0" max="100" value={split} aria-label="Original image reveal" aria-valuetext={split+'% original'} onChange={e=>setSplit(Number(e.target.value))} style={{width:'100%',height:44,cursor:'ew-resize'}}/>
+  <div style={{display:'flex',justifyContent:'space-between',gap:8}}>
+   <button type="button" className="text-button" onClick={()=>setSplit(0)}>Compressed</button>
+   <button type="button" className="text-button" onClick={()=>setSplit(50)}>Split</button>
+   <button type="button" className="text-button" onClick={()=>setSplit(100)}>Original</button>
+  </div>
+ </dialog>}
+ </>
 }
