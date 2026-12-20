@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { validateDimensions, validateInput } from '@/lib/converter/helpers';
 
 type Details = {name:string; width:number; height:number; format:string; bytes:number};
-const field = {display:'block',width:'100%',padding:10,border:'1px solid #8594a7',borderRadius:8,background:'white',color:'#172338',marginTop:6};
+const field = {display:'block',width:'100%',padding:10,border:'1px solid #8594a7',borderRadius:8,background:'var(--surface)',color:'var(--text)',marginTop:6};
 export default function UploadCheck({signature=false}:{signature?:boolean}) {
  const [photo,setPhoto]=useState<Details>();
  const [busy,setBusy]=useState(false);
@@ -36,9 +36,9 @@ export default function UploadCheck({signature=false}:{signature?:boolean}) {
   if(photo.bytes<min*unit) problems.push('Below the minimum by '+Math.ceil(min*unit-photo.bytes)+' bytes.');
   if(max&&photo.bytes>max*unit) problems.push('Over the limit by '+Math.ceil(photo.bytes-max*unit)+' bytes.');
  }
- return <section className="section" aria-label="Check image requirements" style={{padding:'clamp(16px,3vw,32px)',border:'1px solid #cbd5e1',borderRadius:18}}>
- <span className="eyebrow">LOCAL FILE CHECK</span>
- <h2 style={{margin:'10px 0'}}>Will your photo or signature fit the form?</h2>
+ return <section className="section" aria-label="Check image requirements" style={{padding:'clamp(16px,3vw,32px)',border:'1px solid var(--border)',background:'var(--surface)',borderRadius:18}}>
+ <details>
+ <summary style={{cursor:'pointer',fontSize:'clamp(16px,2vw,20px)',fontWeight:650,color:'var(--text)',paddingBlock:9}}>Check a saved image · pixels, KB &amp; format</summary>
  <p>Choose the saved file to see its dimensions, format and size. Enter the limits from your application notice. Leave unused fields blank. {signature?'The 140 × 60 JPG and 10–20 KB values are editable examples.':''}</p>
  <input style={{margin:'18px 0',maxWidth:'100%'}} type="file" aria-label="Choose saved image to check" accept="image/jpeg,image/png,image/webp" disabled={busy} onChange={e=>{const f=e.target.files?.[0];e.target.value='';if(f)void read(f);}}/>
  <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(155px,100%),1fr))',gap:14}}>
@@ -52,5 +52,6 @@ export default function UploadCheck({signature=false}:{signature?:boolean}) {
  {invalid?<p>Enter positive whole pixels and valid size limits with minimum ≤ maximum.</p>:photo&&<strong>{problems.length?problems.join(' '):limits.some(Boolean)||format?'Matches the entered limits. Check clarity and portal instructions separately.':'Enter requirements above to compare.'}</strong>}
  </div>
  <button className="button" type="button" disabled={busy} style={{marginTop:14}} onClick={()=>{setLimits(['','','','']);setFormat('');setError('');setPhoto(undefined);setUnit(1024);}}>Clear file and limits</button>
+ </details>
  </section>;
 }
