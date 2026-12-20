@@ -96,9 +96,9 @@ export const extraTools: ExtraToolPage[] = [
     label: 'SVG to PNG Converter',
     shortDesc: 'Render crisp 1x, 2x, 3x or 4x high-DPI PNG & JPG copies from SVG vectors.',
     eyebrow: 'HIGH-DPI VECTOR EXPORT',
-    title: 'SVG to PNG Converter — Crisp 2x & 4x Export, No Upload | ToolValueLab Images',
-    metaDescription: 'Convert SVG vector files to high-resolution transparent PNG or JPG images locally in your browser. Pick 1x to 4x DPI scale with zero server uploads.',
-    h1: 'Convert SVG to high-DPI PNG locally.',
+    title: 'SVG to PNG Converter – High Resolution, 2× to 4×',
+    metaDescription: 'Convert SVG to high-resolution PNG with transparency or JPG with a solid background. Choose 1×, 2×, 3× or 4× in your browser without uploading files.',
+    h1: 'Convert SVG to high-resolution PNG',
     intro: 'Turn scalable SVG logos, icons and diagrams into crisp raster PNG or JPG images at 1x, 2x, 3x or 4x scale without uploading proprietary brand files.',
     howToSteps: [
       'Add one or more SVG files from your computer.',
@@ -112,8 +112,8 @@ export const extraTools: ExtraToolPage[] = [
         answer: 'Yes. Exporting to PNG preserves the full transparent canvas background of your SVG artwork, while JPG uses your selected fill color.'
       },
       {
-        question: 'Why export at 2x, 3x or 4x scale?',
-        answer: 'Many websites, presentations and app stores look blurry with standard 1x icons. Scaling SVG vectors at 2x or 4x rasterizes crisp pixel detail without jagged edges.'
+        question: 'How many pixels will a 4× SVG export have?',
+        answer: 'Multiply the original width and height by four. A 128 × 64 pixel SVG becomes a 512 × 256 pixel PNG at 4×. Choose 2× for a 256 × 128 pixel copy.'
       },
       {
         question: 'Are external remote fonts or scripts inside SVGs executed?',
@@ -242,9 +242,9 @@ export const extraTools: ExtraToolPage[] = [
     label: 'Crop Image by Ratio',
     shortDesc: 'Center-crop photos cleanly to 1:1, 4:5, 16:9, 9:16 Reels or custom pixel frames.',
     eyebrow: 'ASPECT RATIO PHOTO CROPPER',
-    title: 'Crop Image Online Free — 1:1, 16:9, 4:5 & 9:16 Ratio Presets | ToolValueLab Images',
+    title: 'Crop Images Online – 9:16, 16:9, 4:5 and 1:1',
     metaDescription: 'Crop JPG, PNG and WebP images to exact 1:1 square, 4:5 Instagram, 16:9 YouTube, 9:16 Reels or custom pixel dimensions locally with batch ZIP export.',
-    h1: 'Crop photos to exact ratios in-browser.',
+    h1: 'Crop images to 9:16, 16:9, 4:5 or square',
     intro: 'Frame multiple photos uniformly for social feeds, thumbnails, e-commerce product squares or vertical Reels without stretching subjects or uploading originals.',
     howToSteps: [
       'Add up to 30 JPG, PNG or WebP images directly from your device.',
@@ -253,6 +253,10 @@ export const extraTools: ExtraToolPage[] = [
       'Run cropping locally and download individual images or a single ZIP archive.'
     ],
     faqs: [
+      {
+        question: 'How do I crop a photo to 9:16 for a Story?',
+        answer: 'Choose the 9:16 Story preset and check the framing before downloading. A 1080 × 1920 image is 9:16. The 16:9 preset creates a horizontal frame instead.'
+      },
       {
         question: 'Does cropping by aspect ratio stretch or distort the image?',
         answer: 'No. The tool uses centered aspect-ratio cropping, trimming equal edges symmetrically so subjects maintain natural geometry.'
