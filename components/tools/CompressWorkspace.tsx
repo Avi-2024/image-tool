@@ -125,6 +125,17 @@ export default function CompressWorkspace({ initialTargetKb = 50 }: { initialTar
   const doneItems = items.map((item, idx) => ({ item, name: names[idx] })).filter(({ item }) => Boolean(item.result));
   const readyToRun = items.some(i => i.preview && i.status !== 'completed');
 
+  const within = doneItems.filter(({item}) => item.result!.blob.size <= targetKb * 1024);
+  const downloadMatching = async () => {
+    setBusy(true);
+    try {
+      const files = within.map(({item,name}) => ({name,blob:item.result!.blob}));
+      if (files.length === 1) saveBlob(files[0].blob,files[0].name);
+      else if (files.length) await downloadFilesAsZip(files,'within-limit.zip');
+    } catch { setMessage('Could not build the ZIP. Download each matching file separately.'); }
+    finally { setBusy(false); }
+  };
+
   const downloadAll = async () => {
     if (doneItems.length === 1) {
       saveBlob(doneItems[0].item.result!.blob, doneItems[0].name);
@@ -243,7 +254,7 @@ export default function CompressWorkspace({ initialTargetKb = 50 }: { initialTar
                   )}
                 </div>
                 <span className={`file-status ${item.status}`}>
-                  {item.status === 'completed' ? <><Check size={14} />{item.result?.hitTarget === false ? 'Min size' : 'Ready'}</> : item.status === 'processing' ? <><LoaderCircle size={14} className="spin" />Compressing</> : item.status === 'failed' ? 'Failed' : 'Queued'}
+                  {item.status === 'completed' ? (mode === 'targetKb' && item.result && item.result.blob.size > targetKb*1024 ? <strong style={{color:'#963b06'}}>Over limit</strong> : <><Check size={14} />Ready</>) : item.status === 'processing' ? <><LoaderCircle size={14} className="spin" />Compressing</> : item.status === 'failed' ? 'Failed' : 'Queued'}
                 </span>
                 <div className="file-actions">
                   {item.result && (
@@ -261,6 +272,13 @@ export default function CompressWorkspace({ initialTargetKb = 50 }: { initialTar
         </div>
       )}
 
+      {mode==='targetKb' && doneItems.length>0 && !busy && (
+        <div style={{padding:'14px 20px'}} role="status">
+          <strong>{within.length} of {doneItems.length} outputs within {targetKb} KB</strong> · {Math.floor(targetKb*1024).toLocaleString('en-US')} bytes per image
+          {within.length<doneItems.length && <p>Download all includes oversized files. Lower the dimensions or try another format for files above the limit.</p>}
+          {within.length>0 && within.length<doneItems.length && <button className="button" type="button" disabled={adding} onClick={downloadMatching}>Download only matching files ({within.length})</button>}
+        </div>
+      )}
       {message && <p role="alert" className="converter-alert">{message}</p>}
 
       <div className="workspace-footer">
