@@ -458,7 +458,8 @@ export const extraTools: ExtraToolPage[] = [
     intro: 'For CEN 07/2025, use a JPG signature between 30 and 49 KB, at least 140 px wide and 60 px high. This tool handles signatures only. Check your own notice if applying under another CEN.',
     howToSteps: [
       'Select a clear scan with the entire signature visible.',
-      'Start with the suggested canvas or change the dimensions. Process the file and check its size.',
+      'Start with the suggested canvas or change the dimensions.',
+      'Click Process and check that the JPG falls within 30–49 KB.',
       'Inspect the downloaded JPG for legibility and complete strokes before submitting it.'
     ],
     faqs: [
