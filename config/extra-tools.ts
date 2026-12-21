@@ -120,6 +120,10 @@ export const extraTools: ExtraToolPage[] = [
       {
         question: 'Are external remote fonts or scripts inside SVGs executed?',
         answer: 'No. For safety and offline speed, active script elements are stripped and vector graphics render strictly as local static image markup inside your browser.'
+      },
+      {
+        question: 'How do I convert SVG to PNG in high resolution?',
+        answer: 'Choose the 3× or 4× high-resolution scale multiplier before exporting. Because SVGs are vector-based, scaling up produces razor-sharp high-DPI PNGs with zero blur.'
       }
     ],
     relatedToolNote: 'Ideal for designers and developers exporting crisp app icons, logos, and social graphics.'
