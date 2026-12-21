@@ -7,5 +7,5 @@ const tool = getExtraToolBySlug('rrb-ntpc-photo-signature-resizer')!;
 export const metadata = pageMetadata(tool.title, tool.metaDescription, `/${tool.slug}/`);
 
 export default function RrbNtpcPhotoSignatureResizerPage() {
-  return <ExtraToolRoute tool={tool} workspace={<FittedToolWorkspace mode="signature" initialPresetId="ssc-sign" />} />;
+  return <ExtraToolRoute tool={tool} workspace={<FittedToolWorkspace mode="signature" initialPresetId="rrb-ug-07" />} />;
 }
