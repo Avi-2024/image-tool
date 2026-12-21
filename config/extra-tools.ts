@@ -10,7 +10,9 @@ export interface ExtraToolPage {
     | 'signature-resizer-140x60-20kb'
     | 'pan-card-photo-signature-resizer'
     | 'compress-image-to-20kb'
-    | 'compress-image-to-50kb';
+    | 'compress-image-to-50kb'
+    | 'compress-image-to-100kb'
+    | 'rrb-ntpc-photo-signature-resizer';
   label: string;
   shortDesc: string;
   eyebrow: string;
@@ -409,6 +411,73 @@ export const extraTools: ExtraToolPage[] = [
       }
     ],
     relatedToolNote: 'Ideal for 20 KB–50 KB passport photos, KYC scans, and web thumbnails.'
+  },
+  {
+    slug: 'compress-image-to-100kb',
+    label: 'Compress Image to 100 KB',
+    shortDesc: 'Shrink JPG, PNG & WebP images strictly under 100 KB offline.',
+    eyebrow: 'STRICT 100 KB TARGET COMPRESSOR',
+    title: 'Compress Image to 100 KB Online Free — JPG & WebP',
+    metaDescription: 'Compress JPG, PNG and WebP photos under 100 KB privately in your browser. Pre-set 100 KB target for govt portals, job forms and PDFs with zero uploads.',
+    h1: 'Compress Image to 100 KB Privately.',
+    intro: 'Pre-loaded with a 100 KB target ceiling for Aadhaar/KYC scans, scholarship uploads, job applications, and crisp web graphics. Runs 100% locally in your browser with zero file uploads.',
+    howToSteps: [
+      'Drop up to 30 JPG, PNG or WebP images from your phone or laptop.',
+      'Keep the pre-selected 100 KB target ceiling enabled (or adjust anytime).',
+      'Click Compress and inspect the exact measured KB size on every card.',
+      'Download your ≤100 KB JPG files individually or as a single ZIP.'
+    ],
+    faqs: [
+      {
+        question: 'Does compressing an image to 100 KB preserve crisp text and faces?',
+        answer: 'Yes. At 100 KB, standard passport photos and A4 document scans remain sharp and readable when exported as JPG.'
+      },
+      {
+        question: 'Can I batch compress multiple photos under 100 KB at once?',
+        answer: 'Yes. Drop up to 30 files and compress them together inside your browser with zero server uploads.'
+      },
+      {
+        question: 'Are my documents or ID scans uploaded anywhere?',
+        answer: 'Never. All compression runs locally in your browser memory.'
+      }
+    ],
+    relatedToolNote: 'Ideal for 100 KB document scans, passport photos, and job application portals.'
+  },
+  {
+    slug: 'rrb-ntpc-photo-signature-resizer',
+    label: 'RRB NTPC Photo & Sign Resizer',
+    shortDesc: 'Format RRB NTPC, Group D & ALP signatures (140×60 px, 10–20 KB) locally.',
+    eyebrow: 'RRB NTPC & RAILWAY PRESET',
+    title: 'RRB NTPC Photo & Signature Resizer (140×60 px, 10–20 KB)',
+    metaDescription: 'Resize RRB NTPC, Group D and Railway exam signatures to exact 140×60 px (10–20 KB JPG) offline in your browser with zero uploads and clean paper background.',
+    h1: 'RRB NTPC Photo & Signature Resizer.',
+    intro: 'Pre-configured for Railway Recruitment Board (RRB NTPC, Group D, ALP) portals requiring 140×60 px black-ink signatures between 10 KB and 20 KB JPG. Whitens grey phone-camera paper shadows locally.',
+    howToSteps: [
+      'Drop your phone-clicked or scanned signature image (processed 100% locally).',
+      'Keep the pre-selected 140×60 px (≤20 KB) preset and Clean Paper Background checked.',
+      'Click Process to scale your signature proportionally onto a crisp white canvas.',
+      'Download the compliant 10–20 KB JPG ready for RRB NTPC upload.'
+    ],
+    faqs: [
+      {
+        question: 'What signature size does RRB NTPC require in 2026?',
+        answer: 'RRB NTPC and Railway portals generally require a black-ink signature on white paper scaled to 140×60 pixels (or 50×20 mm ratio) in JPG format between 10 KB and 20 KB.'
+      },
+      {
+        question: 'Why does the RRB portal reject my signature scan?',
+        answer: 'Uploads fail if the file is PNG instead of JPG, exceeds 20 KB, has a dark grey shadow background, or uses block/capital letters.'
+      },
+      {
+        question: 'Is my RRB signature uploaded to any external server?',
+        answer: 'No. Every resize and KB compression step runs offline inside your browser tab.'
+      }
+    ],
+    relatedToolNote: 'Pre-set for RRB NTPC, Group D, ALP, SSC CGL, and IBPS signature rules.',
+    guideLink: {
+      href: 'https://nexilolabs.com/ssc-cgl-upsc-gate-photo-signature-size-guide-2026/',
+      label: 'SSC, RRB & IBPS Photo & Signature Size Rules (2026)',
+      description: 'Check full exam rules:'
+    }
   }
 ];
 

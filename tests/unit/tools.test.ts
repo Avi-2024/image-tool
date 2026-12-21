@@ -140,11 +140,11 @@ describe('crop and fit rectangle calculations', () => {
 });
 
 describe('extra SEO tool routes integrity', () => {
-  it('defines eleven unique live extra tools with valid FAQs and steps', () => {
-    expect(extraTools).toHaveLength(11);
-    expect(new Set(extraTools.map(t => t.slug)).size).toBe(11);
-    expect(new Set(extraTools.map(t => t.title)).size).toBe(11);
-    expect(new Set(extraTools.map(t => t.metaDescription)).size).toBe(11);
+  it('defines thirteen unique live extra tools with valid FAQs and steps', () => {
+    expect(extraTools).toHaveLength(13);
+    expect(new Set(extraTools.map(t => t.slug)).size).toBe(13);
+    expect(new Set(extraTools.map(t => t.title)).size).toBe(13);
+    expect(new Set(extraTools.map(t => t.metaDescription)).size).toBe(13);
     for (const tool of extraTools) {
       expect(getExtraToolBySlug(tool.slug)).toBeDefined();
       expect(tool.howToSteps.length).toBeGreaterThanOrEqual(4);

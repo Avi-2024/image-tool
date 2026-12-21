@@ -4,6 +4,7 @@
 
 ## Exam & ID Photo/Signature Presets
 - [140x60 Signature Resizer (10-20 KB)](https://images.toolvaluelab.com/signature-resizer-140x60-20kb/): Pre-set 140x60 px JPG signature converter for SSC CGL, CHSL, IBPS, SBI, and RRB NTPC/Railway portals.
+- [RRB NTPC Photo & Signature Resizer](https://images.toolvaluelab.com/rrb-ntpc-photo-signature-resizer/): Dedicated 140x60 px (10-20 KB) signature resizer for RRB NTPC, Group D, and Railway forms.
 - [PAN Card Photo & Signature Resizer](https://images.toolvaluelab.com/pan-card-photo-signature-resizer/): Format NSDL (Protean) and UTIITSL PAN card photos (213x213 px / 3.5x2.5 cm) and signatures under 20-50 KB.
 - [Passport Photo Resizer](https://images.toolvaluelab.com/passport-photo-resizer/): Crop and resize passport, visa, and exam portrait photos in inches, cm, mm, or pixels.
 - [Signature Resizer](https://images.toolvaluelab.com/signature-resizer/): Clean grey phone-camera paper shadows onto crisp white and export exact signature KB limits.
@@ -12,6 +13,7 @@
 - [Compress Image](https://images.toolvaluelab.com/compress-image/): Shrink JPG, PNG, and WebP files to an exact KB target locally.
 - [Compress Image to 20 KB](https://images.toolvaluelab.com/compress-image-to-20kb/): Exact <=20 KB JPG compressor for government and exam uploads.
 - [Compress Image to 50 KB](https://images.toolvaluelab.com/compress-image-to-50kb/): Exact <=50 KB photo and document compressor.
+- [Compress Image to 100 KB](https://images.toolvaluelab.com/compress-image-to-100kb/): Exact <=100 KB document scan and passport photo compressor.
 - [Resize Image](https://images.toolvaluelab.com/resize-image/): Bulk resize images by exact pixels, percentage, or aspect ratio.
 - [Crop Image](https://images.toolvaluelab.com/crop-image/): Exact aspect-ratio and pixel cropping in browser.
 - [Remove EXIF Metadata](https://images.toolvaluelab.com/remove-exif/): Strip GPS location and camera serial metadata locally before sharing.
