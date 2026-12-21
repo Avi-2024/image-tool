@@ -62,7 +62,10 @@ export default function FittedToolWorkspace({
   mode: FittedToolMode;
   initialPresetId?: string;
 }) {
-  const modePresets = PRESETS[mode];
+  const railway = mode === 'signature' && initialPresetId === 'rrb-ug-07';
+  const modePresets: FittedPreset[] = railway ? [
+    {id:'rrb-ug-07',label:'RRB NTPC UG 07/2025 · 30–49 KB',width:1050,height:600,targetKb:49}
+  ] : PRESETS[mode];
   const initialPreset = modePresets.find(p => p.id === initialPresetId) || modePresets[0];
   const [items, setItems] = useState<FittedItem[]>([]);
   const [presetId, setPresetId] = useState<string>(initialPreset.id);
@@ -164,6 +167,14 @@ export default function FittedToolWorkspace({
           targetKb: mode === 'crop' || format === 'png' || !targetKb ? undefined : targetKb,
           cleanInk: mode === 'signature' && cleanInk,
         });
+        if (railway) {
+          if (res.width < 140 || res.height < 60 || res.blob.type !== 'image/jpeg')
+            throw new Error('Use JPG with at least 140 × 60 pixels.');
+          if (res.blob.size < 30*1024)
+            throw new Error('Below 30 KB. Try a higher-resolution scan, increase canvas dimensions or turn off paper cleanup.');
+          if (res.blob.size > 49*1024)
+            throw new Error('Above 49 KB. Reduce the canvas dimensions and try again.');
+        }
         setItems(prev => prev.map(x => (x.id === item.id ? { ...x, status: 'completed', result: res } : x)));
       } catch (err) {
         setItems(prev =>
@@ -228,7 +239,7 @@ export default function FittedToolWorkspace({
           <fieldset className="field-label output-field is-selected" disabled={busy}>
             <legend>Output format</legend>
             <div className="format-options">
-              {(mode === 'crop' ? (['webp', 'jpg', 'png'] as const) : (['jpg', 'webp'] as const)).map(fmt => (
+              {(railway ? (['jpg'] as const) : mode === 'crop' ? (['webp', 'jpg', 'png'] as const) : (['jpg', 'webp'] as const)).map(fmt => (
                 <button
                   key={fmt}
                   type="button"
@@ -304,11 +315,11 @@ export default function FittedToolWorkspace({
                     type="number"
                     min={5}
                     max={2048}
-                    value={targetKb || 50}
+                    readOnly={railway} value={targetKb || 50}
                     disabled={busy}
                     onChange={e => {
                       setPresetId('custom');
-                      setTargetKb(Math.max(5, Math.min(2048, Number(e.target.value) || 20)));
+                      setTargetKb(railway ? 49 : Math.max(5, Math.min(2048, Number(e.target.value) || 20)));
                       invalidateResults();
                     }}
                     style={{ width: '100%', height: '36px', borderRadius: '8px', border: '1px solid var(--border-strong)', background: 'var(--surface)', color: 'var(--text)', padding: '0 8px' }}
