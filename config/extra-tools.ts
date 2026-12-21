@@ -449,38 +449,28 @@ export const extraTools: ExtraToolPage[] = [
   },
   {
     slug: 'rrb-ntpc-photo-signature-resizer',
-    label: 'RRB NTPC Photo & Sign Resizer',
-    shortDesc: 'Format RRB NTPC, Group D & ALP signatures (140×60 px, 10–20 KB) locally.',
-    eyebrow: 'RRB NTPC & RAILWAY PRESET',
-    title: 'RRB NTPC Photo & Signature Resizer (140×60 px, 10–20 KB)',
-    metaDescription: 'Resize RRB NTPC, Group D and Railway exam signatures to exact 140×60 px (10–20 KB JPG) offline in your browser with zero uploads and clean paper background.',
-    h1: 'RRB NTPC Photo & Signature Resizer.',
-    intro: 'Pre-configured for Railway Recruitment Board (RRB NTPC, Group D, ALP) portals requiring 140×60 px black-ink signatures between 10 KB and 20 KB JPG. Whitens grey phone-camera paper shadows locally.',
+    label: 'RRB NTPC UG Signature Resizer',
+    shortDesc: 'CEN 07/2025 · JPG signature, 30–49 KB, minimum 140 × 60 px.',
+    eyebrow: 'RAILWAY RECRUITMENT BOARD · CEN 07/2025',
+    title: 'RRB NTPC UG Signature Resizer | 30–49 KB JPG',
+    metaDescription: 'Resize a signature for RRB NTPC Undergraduate CEN 07/2025. Check the 30–49 KB JPG range and minimum 140 × 60 pixels before downloading.',
+    h1: 'RRB NTPC UG signature resizer (30–49 KB)',
+    intro: 'For CEN 07/2025, use a JPG signature between 30 and 49 KB, at least 140 px wide and 60 px high. This tool handles signatures only. Check your own notice if applying under another CEN.',
     howToSteps: [
-      'Drop your phone-clicked or scanned signature image (processed 100% locally).',
-      'Keep the pre-selected 140×60 px (≤20 KB) preset and Clean Paper Background checked.',
-      'Click Process to scale your signature proportionally onto a crisp white canvas.',
-      'Download the compliant 10–20 KB JPG ready for RRB NTPC upload.'
+      'Select a clear scan with the entire signature visible.',
+      'Start with the suggested canvas or change the dimensions. Process the file and check its size.',
+      'Inspect the downloaded JPG for legibility and complete strokes before submitting it.'
     ],
     faqs: [
-      {
-        question: 'What signature size does RRB NTPC require in 2026?',
-        answer: 'RRB NTPC and Railway portals generally require a black-ink signature on white paper scaled to 140×60 pixels (or 50×20 mm ratio) in JPG format between 10 KB and 20 KB.'
-      },
-      {
-        question: 'Why does the RRB portal reject my signature scan?',
-        answer: 'Uploads fail if the file is PNG instead of JPG, exceeds 20 KB, has a dark grey shadow background, or uses block/capital letters.'
-      },
-      {
-        question: 'Is my RRB signature uploaded to any external server?',
-        answer: 'No. Every resize and KB compression step runs offline inside your browser tab.'
-      }
+      {question:'Is 140 × 60 the exact size?',answer:'These are minimum dimensions. The larger starting canvas is a tool setting, not an official pixel requirement.'},
+      {question:'Why is my signature below 30 KB?',answer:'A small or very plain image may compress too much. Try a clearer, larger scan. The tool measures the encoded file using 1 KB = 1,024 bytes.'},
+      {question:'Does this preset apply to all railway exams?',answer:'It is specific to NTPC Undergraduate CEN 07/2025. Verify the notification for your recruitment and check the portal preview.'}
     ],
-    relatedToolNote: 'Pre-set for RRB NTPC, Group D, ALP, SSC CGL, and IBPS signature rules.',
+    relatedToolNote: 'A size check cannot guarantee acceptance. Follow the official instructions for signing and scanning.',
     guideLink: {
-      href: 'https://nexilolabs.com/ssc-cgl-upsc-gate-photo-signature-size-guide-2026/',
-      label: 'SSC, RRB & IBPS Photo & Signature Size Rules (2026)',
-      description: 'Check full exam rules:'
+      href:'https://www.rrbcdg.gov.in/uploads/2025/07-NTPCUG/072025NTPCUG-CEN.pdf#page=23',
+      label:'Official RRB NTPC UG CEN 07/2025 (PDF)',
+      description:'Check the signature specifications:'
     }
   }
 ];
