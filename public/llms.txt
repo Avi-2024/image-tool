@@ -1,0 +1,22 @@
+# ToolValueLab Images
+
+> 100% browser-local image converter, target-KB compressor, PDF utility, and exam photo/signature resizer. Zero file uploads, zero accounts, instant client-side Canvas & WebAssembly processing.
+
+## Exam & ID Photo/Signature Presets
+- [140x60 Signature Resizer (10-20 KB)](https://images.toolvaluelab.com/signature-resizer-140x60-20kb/): Pre-set 140x60 px JPG signature converter for SSC CGL, CHSL, IBPS, SBI, and RRB NTPC/Railway portals.
+- [PAN Card Photo & Signature Resizer](https://images.toolvaluelab.com/pan-card-photo-signature-resizer/): Format NSDL (Protean) and UTIITSL PAN card photos (213x213 px / 3.5x2.5 cm) and signatures under 20-50 KB.
+- [Passport Photo Resizer](https://images.toolvaluelab.com/passport-photo-resizer/): Crop and resize passport, visa, and exam portrait photos in inches, cm, mm, or pixels.
+- [Signature Resizer](https://images.toolvaluelab.com/signature-resizer/): Clean grey phone-camera paper shadows onto crisp white and export exact signature KB limits.
+
+## Target-KB Compressors & Utilities
+- [Compress Image](https://images.toolvaluelab.com/compress-image/): Shrink JPG, PNG, and WebP files to an exact KB target locally.
+- [Compress Image to 20 KB](https://images.toolvaluelab.com/compress-image-to-20kb/): Exact <=20 KB JPG compressor for government and exam uploads.
+- [Compress Image to 50 KB](https://images.toolvaluelab.com/compress-image-to-50kb/): Exact <=50 KB photo and document compressor.
+- [Resize Image](https://images.toolvaluelab.com/resize-image/): Bulk resize images by exact pixels, percentage, or aspect ratio.
+- [Crop Image](https://images.toolvaluelab.com/crop-image/): Exact aspect-ratio and pixel cropping in browser.
+- [Remove EXIF Metadata](https://images.toolvaluelab.com/remove-exif/): Strip GPS location and camera serial metadata locally before sharing.
+
+## Format Converters & PDF Tools
+- [PNG to WebP](https://images.toolvaluelab.com/png-to-webp/) | [WebP to PNG](https://images.toolvaluelab.com/webp-to-png/) | [JPG to WebP](https://images.toolvaluelab.com/jpg-to-webp/) | [WebP to JPG](https://images.toolvaluelab.com/webp-to-jpg/)
+- [PNG to JPG](https://images.toolvaluelab.com/png-to-jpg/) | [JPG to PNG](https://images.toolvaluelab.com/jpg-to-png/) | [SVG to PNG](https://images.toolvaluelab.com/svg-to-png/)
+- [Image to PDF](https://images.toolvaluelab.com/image-to-pdf/) | [PDF to Image](https://images.toolvaluelab.com/pdf-to-image/)
