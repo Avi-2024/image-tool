@@ -12,7 +12,11 @@ export interface ExtraToolPage {
     | 'compress-image-to-20kb'
     | 'compress-image-to-50kb'
     | 'compress-image-to-100kb'
-    | 'rrb-ntpc-photo-signature-resizer';
+    | 'rrb-ntpc-photo-signature-resizer'
+    | 'youtube-thumbnail-downloader'
+    | 'social-media-banner-resizer'
+    | 'qr-code-generator'
+    | 'favicon-generator';
   label: string;
   shortDesc: string;
   eyebrow: string;
@@ -481,6 +485,86 @@ export const extraTools: ExtraToolPage[] = [
       label:'Official RRB NTPC UG CEN 07/2025 (PDF)',
       description:'Check the signature specifications:'
     }
+  },
+  {
+    slug: 'youtube-thumbnail-downloader',
+    label: 'YouTube Thumbnail Downloader',
+    shortDesc: 'Download HD, Full HD (1280×720), and SD YouTube video thumbnails instantly.',
+    eyebrow: 'YOUTUBE THUMBNAIL TOOL',
+    title: 'YouTube Thumbnail Downloader (HD 1280×720 & 4K) | Free',
+    metaDescription: 'Download any YouTube video or Shorts thumbnail in HD (1280×720), SD, and HQ JPG quality directly in your browser. Paste the YouTube URL and save.',
+    h1: 'YouTube Thumbnail Downloader (HD & 4K)',
+    intro: 'Paste any YouTube video, Shorts, or live stream URL below to preview and download its official HD (1280×720), SD (640×480), and HQ (480×360) thumbnail images.',
+    howToSteps: [
+      'Copy the YouTube video or Shorts URL (youtube.com/watch?v=... or youtu.be/...).',
+      'Paste the link into the input box and click Fetch Thumbnails.',
+      'Preview all available resolutions (MaxRes HD, SD, HQ, MQ).',
+      'Click Download on your preferred resolution to save the JPG file.'
+    ],
+    faqs: [
+      { question: 'Is downloading YouTube thumbnails legal?', answer: 'Public YouTube thumbnails are served for preview/embedding. Use downloaded thumbnails for reference, inspiration, or your own videos, and respect creator copyright.' },
+      { question: 'Why is MaxRes (1280×720) unavailable for some videos?', answer: 'Older or lower-resolution uploads may not have a 1280×720 thumbnail; in those cases, use the SD (640×480) or HQ (480×360) option.' }
+    ],
+    relatedToolNote: 'Works with standard YouTube videos, youtu.be short links, and YouTube Shorts URLs.'
+  },
+  {
+    slug: 'social-media-banner-resizer',
+    label: 'Social Banner & DP Resizer',
+    shortDesc: 'Resize YouTube banners, LinkedIn covers, Instagram posts & profile DPs.',
+    eyebrow: 'SOCIAL MEDIA RESIZER',
+    title: 'YouTube, Instagram & LinkedIn Banner & DP Resizer | Free',
+    metaDescription: 'Resize images for YouTube Channel Banner (2560×1440), LinkedIn Cover (1584×396), Instagram Post/Story, and Profile DP (400×400) 100% in your browser.',
+    h1: 'YouTube, Instagram & LinkedIn Banner & DP Resizer',
+    intro: 'Pick a social media preset below, drop your image, and download a crisp PNG or JPG sized to exact platform dimensions—100% locally in your browser.',
+    howToSteps: [
+      'Select your target platform preset (YouTube Banner, LinkedIn Cover, Instagram Post/Story, or Profile DP).',
+      'Upload or drop your image (never leaves your browser).',
+      'Click Resize & Download to export at exact pixel dimensions.'
+    ],
+    faqs: [
+      { question: 'What is the exact YouTube channel banner size?', answer: 'YouTube recommends 2560 × 1440 pixels (16:9) with a 1546 × 423 safe area in the center.' },
+      { question: 'What is the LinkedIn profile banner size?', answer: 'LinkedIn personal profile cover banners use 1584 × 396 pixels (4:1 aspect ratio).' }
+    ],
+    relatedToolNote: '100% client-side canvas resizing with zero server uploads.'
+  },
+  {
+    slug: 'qr-code-generator',
+    label: 'QR Code Generator',
+    shortDesc: 'Create crisp, scannable PNG & SVG QR codes for URLs and text.',
+    eyebrow: 'INSTANT QR GENERATOR',
+    title: 'Free QR Code Generator (PNG & SVG) | No Signup',
+    metaDescription: 'Generate high-resolution QR codes for websites, UPI links, or text 100% in your browser. Download crisp PNG or SVG with zero watermarks.',
+    h1: 'Free QR Code Generator (PNG & SVG)',
+    intro: 'Enter any website URL or text below to generate a clean, high-contrast QR code instantly in your browser—zero tracking, zero expiration, zero watermarks.',
+    howToSteps: [
+      'Type or paste your website URL or text.',
+      'Choose foreground/background colors if needed.',
+      'Download the crisp PNG image directly.'
+    ],
+    faqs: [
+      { question: 'Do these QR codes expire?', answer: 'No. Static QR codes encode your URL directly and never expire.' },
+      { question: 'Is my URL or text sent to any server?', answer: 'No. The QR matrix is rendered locally in your browser.' }
+    ],
+    relatedToolNote: 'Ideal for business cards, flyers, menus, and product packaging.'
+  },
+  {
+    slug: 'favicon-generator',
+    label: 'Favicon Generator',
+    shortDesc: 'Generate 16×16, 32×32, 180×180 & 512×512 PNG favicons from any image.',
+    eyebrow: 'WEBSITE FAVICON TOOL',
+    title: 'Free Favicon Generator (16×16, 32×32, 180×180, 512×512) | PNG',
+    metaDescription: 'Convert any logo or image into standard website favicon sizes (16×16, 32×32, Apple Touch 180×180, PWA 512×512) locally in your browser.',
+    h1: 'Website Favicon Generator (All Standard Sizes)',
+    intro: 'Upload your square logo or icon to generate crisp 16×16, 32×32, 180×180 (Apple Touch Icon), and 512×512 (PWA) PNG favicons in one click.',
+    howToSteps: [
+      'Drop your logo or square icon (PNG, JPG, SVG, or WebP).',
+      'Preview all four standard favicon sizes.',
+      'Download individual PNGs for your website <head>.'
+    ],
+    faqs: [
+      { question: 'Which favicon sizes do modern websites need?', answer: 'Include 32×32 for browser tabs, 180×180 for iOS Apple Touch Icon, and 512×512 for Android/PWA manifests.' }
+    ],
+    relatedToolNote: 'Runs 100% locally in your browser with transparent PNG support.'
   }
 ];
 
