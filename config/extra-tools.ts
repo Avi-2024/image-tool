@@ -283,10 +283,10 @@ export const extraTools: ExtraToolPage[] = [
     label: '140×60 Signature Resizer (20 KB)',
     shortDesc: 'Start with a 140×60 pixel JPG canvas and a 20 KB size limit.',
     eyebrow: '140×60 PIXEL JPG PRESET',
-    title: 'Resize Signature to 140×60 Pixels Under 20 KB | JPG',
-    metaDescription: 'Make a 140×60 pixel JPG signature with a 20 KB target in your browser. Check the file size and ink clarity before submitting your form. No upload needed.',
-    h1: 'Resize a signature to 140×60 pixels under 20 KB',
-    intro: 'Choose a signature scan and click Process. This preset fits the signature on a 140×60 pixel white canvas and targets a maximum of 20 KB. Check the final size if your form also requires a minimum of 10 KB.',
+    title: 'Resize Signature to 140×60 Pixels (20KB, 30KB, 40KB, 45KB) | 50mm×20mm JPG',
+    metaDescription: 'Resize signature to 140×60 pixels (or 50mm × 20mm) in 20 KB, 30 KB, 40 KB, or 45 KB JPG right in your browser. Instant SSC, IBPS, RRB & PAN preset. No upload.',
+    h1: 'Resize Signature to 140×60 Pixels (20 KB / 30 KB / 40 KB / 45 KB)',
+    intro: 'Choose a signature scan and click Process. This preset fits your signature onto a 140×60 pixel (50mm × 20mm) white canvas and lets you target 20 KB, 30 KB, 40 KB, or 45 KB JPG limits.',
     howToSteps: [
       'Drop your scanned or phone-clicked signature image (processed locally in browser).',
       'Keep the pre-selected SSC / IBPS (140×60px, ≤20KB) preset and Clean Paper Background enabled.',
@@ -309,6 +309,14 @@ export const extraTools: ExtraToolPage[] = [
       {
         question: 'Is my personal signature uploaded to any server?',
         answer: 'No. Every pixel resize and KB compression step runs inside your own browser tab with zero cloud uploads.'
+      },
+      {
+        question: 'Can I resize a 140×60 pixel signature to 30 KB, 40 KB, or 45 KB?',
+        answer: 'Yes. Use the KB target control in the workspace to set 20 KB, 30 KB, 40 KB, or 45 KB depending on whether your portal is SSC, IBPS, RRB, or state exam.'
+      },
+      {
+        question: 'Is 50mm × 20mm the same as 140×60 pixels for signature upload?',
+        answer: 'Yes, for most Indian exam forms (SSC, IBPS, RRB) at standard 72–96 DPI screen resolution, 50mm × 20mm corresponds to the 140×60 pixel signature box.'
       }
     ],
     relatedToolNote: 'Pre-set for SSC CGL, CHSL, MTS, IBPS PO/Clerk, SBI and RRB online forms.',
