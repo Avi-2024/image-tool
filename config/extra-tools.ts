@@ -287,8 +287,8 @@ export const extraTools: ExtraToolPage[] = [
     label: '140×60 Signature Resizer (20 KB)',
     shortDesc: 'Start with a 140×60 pixel JPG canvas and a 20 KB size limit.',
     eyebrow: '140×60 PIXEL JPG PRESET',
-    title: 'Resize Signature to 140×60 Pixels (20KB, 30KB, 40KB, 45KB) | 50mm×20mm JPG',
-    metaDescription: 'Resize signature to 140×60 pixels (or 50mm × 20mm) in 20 KB, 30 KB, 40 KB, or 45 KB JPG right in your browser. Instant SSC, IBPS, RRB & PAN preset. No upload.',
+    title: 'Signature Resizer 140×60 px (20–45 KB) | 50×20mm JPG',
+    metaDescription: 'Resize signature to 140×60 px (50×20mm) in 20 KB, 30 KB, 40 KB, or 45 KB JPG locally in your browser. Free SSC, IBPS, RRB & PAN tool.',
     h1: 'Resize Signature to 140×60 Pixels (20 KB / 30 KB / 40 KB / 45 KB)',
     intro: 'Choose a signature scan and click Process. This preset fits your signature onto a 140×60 pixel (50mm × 20mm) white canvas and lets you target 20 KB, 30 KB, 40 KB, or 45 KB JPG limits.',
     howToSteps: [

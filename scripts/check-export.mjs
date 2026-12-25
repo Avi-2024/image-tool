@@ -35,8 +35,12 @@ const paths = [
   '/compress-image-to-50kb/',
   '/compress-image-to-100kb/',
   '/rrb-ntpc-photo-signature-resizer/',
+  '/youtube-thumbnail-downloader/',
+  '/social-media-banner-resizer/',
+  '/qr-code-generator/',
+  '/favicon-generator/',
 ];
-assert.deepEqual(urls.map(url => url.pathname).sort(), [...paths].sort(), 'Sitemap must contain all twenty-five public canonical pages');
+assert.deepEqual(urls.map(url => url.pathname).sort(), [...paths].sort(), 'Sitemap must contain all twenty-nine public canonical pages');
 const origin = urls[0].origin;
 if (release) {
   const configuredOrigin = process.env.NEXT_PUBLIC_SITE_URL?.trim();
