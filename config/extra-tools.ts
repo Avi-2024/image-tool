@@ -8,6 +8,7 @@ export interface ExtraToolPage {
     | 'signature-resizer'
     | 'crop-image'
     | 'signature-resizer-140x60-20kb'
+    | 'signature-resizer-300x100'
     | 'pan-card-photo-signature-resizer'
     | 'compress-image-to-20kb'
     | 'compress-image-to-50kb'
@@ -569,6 +570,46 @@ export const extraTools: ExtraToolPage[] = [
       { question: 'Which favicon sizes do modern websites need?', answer: 'Include 32×32 for browser tabs, 180×180 for iOS Apple Touch Icon, and 512×512 for Android/PWA manifests.' }
     ],
     relatedToolNote: 'Runs 100% locally in your browser with transparent PNG support.'
+  },
+  {
+    slug: 'signature-resizer-300x100',
+    label: '300×100 Signature Resizer',
+    shortDesc: 'Fix “signature must be at least 300px width and 100px height” upload errors cleanly.',
+    eyebrow: '300×100 PIXEL MINIMUM PRESET',
+    title: 'Signature Resizer 300×100 px (Min Width & Height JPG)',
+    metaDescription: 'Fix “signature must be at least 300px width and 100px height” errors. Resize any sign image to 300×100 px (≤50 KB JPG) on crisp white paper privately.',
+    h1: 'Resize Signature to 300×100 Pixels (Min Width & Height)',
+    intro: 'Pre-configured for portals rejecting scans with “signature must be at least 300px width and 100px height.” Drop your photo or scan to fit cleanly onto a 300×100 pixel white-background JPG under 50 KB without uploading personal documents.',
+    howToSteps: [
+      'Select your photographed or scanned signature image directly from your device.',
+      'Keep the pre-selected 300×100px Signature (≤50KB) preset and Clean Paper Background enabled.',
+      'Click Process to scale your complete signature onto a crisp 300×100 pixel white canvas.',
+      'Verify the final pixel dimensions and KB size before uploading to your application portal.'
+    ],
+    faqs: [
+      {
+        question: 'How do I fix “signature must be at least 300px width and 100px height”?',
+        answer: 'Drop your signature scan into this sign image resizer and keep the pre-selected 300×100px preset. Click Process to export a clean white-paper JPG measuring exactly 300 pixels wide by 100 pixels tall.'
+      },
+      {
+        question: 'What if my portal allows larger dimensions than 300×100 pixels?',
+        answer: 'If your form specifies a minimum of 300×100 px with a higher maximum, pick Custom in the preset selector and increase both values proportionally (for example 450×150 px) while checking the maximum KB ceiling.'
+      },
+      {
+        question: 'Will resizing to 300×100 px stretch or clip my handwriting?',
+        answer: 'No. The tool uses aspect-preserving contain scaling onto a solid white background, so every ink stroke stays proportional and visible inside the 300×100 frame.'
+      },
+      {
+        question: 'Is my signature uploaded to any server during resizing?',
+        answer: 'Never. All resizing, white-paper cleanup, and JPG compression run strictly inside your own browser tab with zero server uploads.'
+      }
+    ],
+    relatedToolNote: 'Solves minimum 300px × 100px signature validation checks on job, admission, KYC, and government portals.',
+    guideLink: {
+      href: 'https://nexilolabs.com/ssc-cgl-upsc-gate-photo-signature-size-guide-2026/',
+      label: '2026 Photo & Signature Size Rules Guide',
+      description: 'Need pixel & KB rules for another exam or portal?'
+    }
   }
 ];
 

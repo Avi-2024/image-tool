@@ -29,6 +29,7 @@ const PRESETS: Record<FittedToolMode, FittedPreset[]> = {
   ],
   signature: [
     { id: 'ssc-sign', label: 'SSC / IBPS (140×60px, ≤20KB)', width: 140, height: 60, targetKb: 20 },
+    { id: 'min-300x100', label: '300×100px Signature (≤50KB)', width: 300, height: 100, targetKb: 50 },
     { id: 'gate-sign', label: 'GATE / NEET (280×80px, ≤50KB)', width: 280, height: 80, targetKb: 50 },
     { id: 'pan-sign', label: 'PAN NSDL (531×236px, ≤50KB)', width: 531, height: 236, targetKb: 50 },
     { id: 'upsc-sign', label: 'UPSC HD (350×350px, ≤100KB)', width: 350, height: 350, targetKb: 100 },

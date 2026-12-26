@@ -31,7 +31,7 @@ export default function ExtraToolRoute({
         <p>{tool.intro}</p>
       </section>
       {workspace}
-      {['signature-resizer','signature-resizer-140x60-20kb','pan-card-photo-signature-resizer','passport-photo-resizer','resize-image','compress-image','compress-image-to-20kb','compress-image-to-50kb'].includes(tool.slug) && <UploadCheck signature={tool.slug==='signature-resizer-140x60-20kb'} />}
+      {['signature-resizer','signature-resizer-140x60-20kb','signature-resizer-300x100','pan-card-photo-signature-resizer','passport-photo-resizer','resize-image','compress-image','compress-image-to-20kb','compress-image-to-50kb'].includes(tool.slug) && <UploadCheck signature={tool.slug==='signature-resizer-140x60-20kb'||tool.slug==='signature-resizer-300x100'} />}
       <AdSlot id={`${tool.slug}-below-tool`} slotPosition="below-tool" />
       <section className="section how-section">
         <div className="section-heading">
