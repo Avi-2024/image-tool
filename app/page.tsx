@@ -84,6 +84,7 @@ export default function Home() {
       </section>
       <FAQSection faqs={faqs} />
       <JsonLd value={{ '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: site.url }} />
+      <JsonLd value={{ '@context': 'https://schema.org', '@type': 'Organization', name: site.name, url: site.url, logo: `${site.url}/og-image.png`, sameAs: ['https://toolvaluelab.com/', 'https://github.com/Avi-2024/ai-saas-benchmarks-2026', 'https://t.me/toolvaluelab'] }} />
       <JsonLd value={{ '@context': 'https://schema.org', '@type': 'WebApplication', name: site.name, isAccessibleForFree: true, featureList: ['JPG, PNG and WebP conversion', 'Image compression', 'Photo resizing', 'PDF page export'], url: site.url, applicationCategory: 'MultimediaApplication', operatingSystem: 'Modern web browser', browserRequirements: 'JavaScript and Canvas image encoding required' }} />
       <JsonLd value={{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) }} />
     </div>
