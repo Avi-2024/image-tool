@@ -208,8 +208,8 @@ export const extraTools: ExtraToolPage[] = [
     label: 'Signature Resizer (KB/px)',
     shortDesc: 'Resize scanned signatures to 140x60px, 280x80px & 10KB–20KB with clean white paper.',
     eyebrow: 'EXAM & PAN SIGNATURE RESIZER',
-    title: 'Signature Resizer Online – Change Pixel Size & KB',
-    metaDescription: 'Resize a signature to 140×60, 280×80 or custom dimensions. Adjust the JPG size, clean up paper shadows and check the result without uploading your scan.',
+    title: 'Signature & Sign Image Resizer — 140×60, 300×100 px & KB',
+    metaDescription: 'Free sign image resizer & 140×60 pixel converter. Resize signatures to 140×60, 280×80, or 300×100 px (10–50 KB JPG) with white paper cleanup. No upload.',
     h1: 'Resize a signature by pixels and file size',
     intro: 'Check the width, height and file size range on your form. Choose a matching preset or enter custom dimensions, then preview the JPG and check that every stroke is visible.',
     howToSteps: [
@@ -238,6 +238,10 @@ export const extraTools: ExtraToolPage[] = [
       {
         question: 'Is uploading my personal signature safe?',
         answer: 'Nothing is uploaded anywhere. All processing happens strictly inside browser memory on your computer or smartphone.'
+      },
+      {
+        question: 'How do I resize a signature to at least 300px width and 100px height?',
+        answer: 'Select the Custom preset in this sign image resizer, enter 300 px width and 100 px height (or higher if your portal allows, such as 350×120 px), pick your target KB limit, and download the JPG with Clean Paper Background enabled.'
       }
     ],
     relatedToolNote: 'Built for PAN NSDL/UTIITSL, SSC CGL, IBPS, RRB, GATE and university admission forms.',
