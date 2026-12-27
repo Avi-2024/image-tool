@@ -257,8 +257,8 @@ export const extraTools: ExtraToolPage[] = [
     label: 'Crop Image by Ratio',
     shortDesc: 'Center-crop photos cleanly to 1:1, 4:5, 16:9, 9:16 Reels or custom pixel frames.',
     eyebrow: 'ASPECT RATIO PHOTO CROPPER',
-    title: 'Crop Images Online – 9:16, 16:9, 4:5 and 1:1',
-    metaDescription: 'Crop JPG, PNG and WebP images to exact 1:1 square, 4:5 Instagram, 16:9 YouTube, 9:16 Reels or custom pixel dimensions locally with batch ZIP export.',
+    title: 'Crop Image by Size & Ratio — 9:16, 16:9, 4:5 & Square',
+    metaDescription: 'Crop image by size (custom pixels) or exact aspect ratio (1:1, 4:5, 16:9, 9:16 Reels) privately in your browser with batch ZIP export.',
     h1: 'Crop images to 9:16, 16:9, 4:5 or square',
     intro: 'Frame multiple photos uniformly for social feeds, thumbnails, e-commerce product squares or vertical Reels without stretching subjects or uploading originals.',
     howToSteps: [
@@ -283,6 +283,10 @@ export const extraTools: ExtraToolPage[] = [
       {
         question: 'Which output format should I choose after cropping?',
         answer: 'Choose PNG when keeping transparent logos crisp, JPG for smaller photographic uploads, or WebP for lightweight modern web pages.'
+      },
+      {
+        question: 'How do I crop an image by exact pixel size?',
+        answer: 'Select the Custom size preset inside the workspace, type your exact target width and height in pixels, and run cropping in your browser—no uploads required.'
       }
     ],
     relatedToolNote: 'Ideal for consistent product cards, YouTube thumbnails, Instagram carousels and social headers.'
