@@ -296,9 +296,9 @@ export const extraTools: ExtraToolPage[] = [
     label: '140×60 Signature Resizer (20 KB)',
     shortDesc: 'Start with a 140×60 pixel JPG canvas and a 20 KB size limit.',
     eyebrow: '140×60 PIXEL JPG PRESET',
-    title: 'Signature Resizer 140×60 px (20–45 KB) | 50×20mm JPG',
-    metaDescription: 'Resize signature to 140×60 px (50×20mm) in 20 KB, 30 KB, 40 KB, or 45 KB JPG locally in your browser. Free SSC, IBPS, RRB & PAN tool.',
-    h1: 'Resize Signature to 140×60 Pixels (20 KB / 30 KB / 40 KB / 45 KB)',
+    title: 'Signature Resizer 140×60 px (20–50 KB) | 50×20mm JPG',
+    metaDescription: 'Resize signature to 140×60 px (50×20mm) under 20 KB, 30 KB, 40 KB, or 50 KB JPG locally in your browser. Free SSC, IBPS, RRB & PAN tool.',
+    h1: 'Resize Signature to 140×60 Pixels (20 KB / 30 KB / 40 KB / 50 KB)',
     intro: 'Choose a signature scan and click Process. This preset fits your signature onto a 140×60 pixel (50mm × 20mm) white canvas and lets you target 20 KB, 30 KB, 40 KB, or 45 KB JPG limits.',
     howToSteps: [
       'Drop your scanned or phone-clicked signature image (processed locally in browser).',
@@ -324,8 +324,8 @@ export const extraTools: ExtraToolPage[] = [
         answer: 'No. Every pixel resize and KB compression step runs inside your own browser tab with zero cloud uploads.'
       },
       {
-        question: 'Can I resize a 140×60 pixel signature to 30 KB, 40 KB, or 45 KB?',
-        answer: 'Yes. Use the KB target control in the workspace to set 20 KB, 30 KB, 40 KB, or 45 KB depending on whether your portal is SSC, IBPS, RRB, or state exam.'
+        question: 'Can I resize a 140×60 pixel signature to 30 KB, 40 KB, or under 50 KB?',
+        answer: 'Yes. Use the KB target control in the workspace to set 20 KB, 30 KB, 40 KB, 45 KB, or 50 KB depending on whether your portal is SSC, IBPS, RRB, or state exam.'
       },
       {
         question: 'Is 50mm × 20mm the same as 140×60 pixels for signature upload?',
