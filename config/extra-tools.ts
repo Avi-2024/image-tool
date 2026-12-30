@@ -287,6 +287,10 @@ export const extraTools: ExtraToolPage[] = [
       {
         question: 'How do I crop an image by exact pixel size?',
         answer: 'Select the Custom size preset inside the workspace, type your exact target width and height in pixels, and run cropping in your browser—no uploads required.'
+      },
+      {
+        question: 'How do I make a 2:1 crop or 2:1 image frame?',
+        answer: 'Choose the Custom size preset and enter a 2:1 width-to-height ratio such as 1200×600 or 1600×800 pixels to create a clean 2:1 widescreen crop without stretching your photo.'
       }
     ],
     relatedToolNote: 'Ideal for consistent product cards, YouTube thumbnails, Instagram carousels and social headers.'
@@ -330,6 +334,10 @@ export const extraTools: ExtraToolPage[] = [
       {
         question: 'Is 50mm × 20mm the same as 140×60 pixels for signature upload?',
         answer: 'Yes, for most Indian exam forms (SSC, IBPS, RRB) at standard 72–96 DPI screen resolution, 50mm × 20mm corresponds to the 140×60 pixel signature box.'
+      },
+      {
+        question: 'Is 60 × 140 (60 140) the same as 140 × 60 pixels for signature resize?',
+        answer: 'Many exam notices list height first (60 × 140 px) while image tools list width first (140 × 60 px). For horizontal signatures, width is 140 px and height is 60 px—this preset handles 140×60 px automatically.'
       }
     ],
     relatedToolNote: 'Pre-set for SSC CGL, CHSL, MTS, IBPS PO/Clerk, SBI and RRB online forms.',
